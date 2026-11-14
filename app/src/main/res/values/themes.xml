@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.HafalanKu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/hijau_utama</item>
+        <item name="colorOnPrimary">@color/putih</item>
+        <item name="colorPrimaryContainer">@color/hijau_container</item>
+        <item name="colorOnPrimaryContainer">@color/hijau_on_container</item>
+        <item name="colorSecondary">@color/emas</item>
+        <item name="colorOnSecondary">@color/emas_on</item>
+        <item name="android:colorBackground">@color/background_terang</item>
+        <item name="colorSurface">@color/surface_terang</item>
+        <item name="colorOnSurface">@color/teks_terang</item>
+        <item name="colorOnSurfaceVariant">@color/teks_sekunder_terang</item>
+        <item name="colorError">@color/merah_error</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/background_terang</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.HafalanKu" parent="Base.Theme.HafalanKu" />
+</resources>

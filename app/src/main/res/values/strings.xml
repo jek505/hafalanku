@@ -1,0 +1,65 @@
+<resources>
+    <string name="app_name">HafalanKu</string>
+    <string name="app_tagline">Catat setoran, jaga murajaah</string>
+
+    <!-- Login -->
+    <string name="login_judul">Assalamu\'alaikum</string>
+    <string name="login_subjudul">Masuk untuk melanjutkan hafalanmu</string>
+    <string name="login">Masuk</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+
+    <!-- Register -->
+    <string name="register_judul">Buat Akun</string>
+    <string name="register_subjudul">Mulai catat perjalanan hafalanmu</string>
+    <string name="register">Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="register_berhasil">Akun berhasil dibuat</string>
+
+    <!-- Label form -->
+    <string name="label_nama">Nama lengkap</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_konfirmasi">Konfirmasi password</string>
+
+    <!-- Validasi -->
+    <string name="error_nama_kosong">Nama wajib diisi</string>
+    <string name="error_nama_pendek">Nama minimal 3 karakter</string>
+    <string name="error_email_kosong">Email wajib diisi</string>
+    <string name="error_email_format">Format email tidak valid</string>
+    <string name="error_password_kosong">Password wajib diisi</string>
+    <string name="error_password_pendek">Password minimal 6 karakter</string>
+    <string name="error_konfirmasi_kosong">Konfirmasi password wajib diisi</string>
+    <string name="error_konfirmasi_beda">Konfirmasi password tidak sama</string>
+
+    <!-- Error dari Firebase -->
+    <string name="error_jaringan">Tidak ada koneksi internet. Periksa jaringan lalu coba lagi.</string>
+    <string name="error_password_lemah">Password terlalu lemah. Gunakan minimal 6 karakter.</string>
+    <string name="error_email_terdaftar">Email sudah terdaftar. Silakan masuk.</string>
+    <string name="error_akun_tidak_ditemukan">Akun tidak ditemukan atau sudah dinonaktifkan.</string>
+    <string name="error_login_salah">Email atau password salah.</string>
+    <string name="error_terlalu_banyak">Terlalu banyak percobaan. Coba lagi beberapa saat lagi.</string>
+    <string name="error_umum">Terjadi kesalahan. Silakan coba lagi.</string>
+
+    <!-- Menu navigasi -->
+    <string name="menu_setoran">Setoran</string>
+    <string name="menu_murajaah">Murajaah</string>
+    <string name="menu_profil">Profil</string>
+
+    <!-- Empty state -->
+    <string name="setoran_kosong_judul">Belum ada setoran</string>
+    <string name="setoran_kosong_pesan">Setoran hafalan yang kamu catat akan muncul di sini.</string>
+    <string name="murajaah_kosong_judul">Belum ada jadwal murajaah</string>
+    <string name="murajaah_kosong_pesan">Jadwal murajaah dibuat otomatis dari setoran hafalanmu.</string>
+
+    <!-- Profil -->
+    <string name="profil_nama_kosong">Pengguna HafalanKu</string>
+    <string name="logout">Keluar</string>
+    <string name="logout_judul">Keluar dari akun?</string>
+    <string name="logout_pesan">Kamu perlu masuk lagi untuk melihat data hafalanmu.</string>
+    <string name="batal">Batal</string>
+
+    <!-- Aksesibilitas -->
+    <string name="cd_logo">Logo HafalanKu</string>
+    <string name="cd_ilustrasi">Ilustrasi</string>
+    <string name="cd_foto_profil">Foto profil</string>
+</resources>

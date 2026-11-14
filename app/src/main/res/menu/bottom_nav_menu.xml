@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_setoran"
+        android:icon="@drawable/ic_buku"
+        android:title="@string/menu_setoran" />
+    <item
+        android:id="@+id/nav_murajaah"
+        android:icon="@drawable/ic_jadwal"
+        android:title="@string/menu_murajaah" />
+    <item
+        android:id="@+id/nav_profil"
+        android:icon="@drawable/ic_profil"
+        android:title="@string/menu_profil" />
+</menu>
