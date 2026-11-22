@@ -58,6 +58,60 @@
     <string name="logout_pesan">Kamu perlu masuk lagi untuk melihat data hafalanmu.</string>
     <string name="batal">Batal</string>
 
+    <!-- Daftar setoran (Minggu 2) -->
+    <string name="cari_setoran">Cari surah, juz, atau catatan</string>
+    <string name="filter_semua">Semua</string>
+    <string name="status_lancar">Lancar</string>
+    <string name="status_kurang_lancar">Kurang lancar</string>
+    <string name="status_ulang">Perlu diulang</string>
+    <string name="setoran_tidak_ditemukan_judul">Setoran tidak ditemukan</string>
+    <string name="setoran_tidak_ditemukan_pesan">Coba kata kunci lain atau ubah filter status.</string>
+    <string name="gagal_memuat_judul">Gagal memuat data</string>
+    <string name="coba_lagi">Coba lagi</string>
+    <string name="tambah_setoran">Tambah setoran</string>
+    <string name="format_surah_ayat">%1$s : %2$s</string>
+    <string name="format_juz_tanggal">Juz %1$d · %2$s</string>
+    <string name="format_murajaah">Murajaah berikutnya: %1$s</string>
+    <string name="format_juz">Juz %1$d</string>
+
+    <!-- Form setoran -->
+    <string name="judul_tambah_setoran">Tambah Setoran</string>
+    <string name="judul_edit_setoran">Edit Setoran</string>
+    <string name="label_surah">Surah</string>
+    <string name="label_ayat_awal">Ayat awal</string>
+    <string name="label_ayat_akhir">Ayat akhir</string>
+    <string name="label_juz">Juz</string>
+    <string name="label_tanggal">Tanggal setoran</string>
+    <string name="label_status">Status kelancaran</string>
+    <string name="label_catatan">Catatan (opsional)</string>
+    <string name="info_jumlah_ayat">Jumlah ayat: %1$d</string>
+    <string name="simpan">Simpan</string>
+    <string name="simpan_berhasil">Setoran berhasil disimpan</string>
+    <string name="simpan_offline">Disimpan di perangkat. Akan tersinkron otomatis saat online.</string>
+
+    <!-- Validasi form setoran -->
+    <string name="error_surah_kosong">Pilih surah terlebih dahulu</string>
+    <string name="error_surah_tidak_valid">Surah tidak ditemukan. Pilih dari daftar.</string>
+    <string name="error_ayat_kosong">Wajib diisi</string>
+    <string name="error_ayat_minimal">Minimal ayat 1</string>
+    <string name="error_ayat_rentang">Harus 1 sampai %1$d</string>
+    <string name="error_ayat_akhir_kecil">Tidak boleh lebih kecil dari ayat awal</string>
+    <string name="error_juz_kosong">Pilih juz</string>
+    <string name="error_status_kosong">Pilih status kelancaran</string>
+
+    <!-- Hapus -->
+    <string name="hapus">Hapus</string>
+    <string name="hapus_judul">Hapus setoran?</string>
+    <string name="hapus_pesan">Setoran %1$s ayat %2$s akan dihapus permanen.</string>
+    <string name="hapus_pesan_form">Setoran ini akan dihapus permanen.</string>
+    <string name="hapus_berhasil">Setoran dihapus</string>
+    <string name="hapus_offline">Dihapus di perangkat. Akan tersinkron otomatis saat online.</string>
+
+    <!-- Error Firestore -->
+    <string name="error_sesi_habis">Sesi berakhir. Silakan masuk kembali.</string>
+    <string name="error_akses_ditolak">Akses ditolak. Pastikan kamu sudah masuk.</string>
+    <string name="error_setoran_tidak_ada">Data setoran tidak ditemukan atau sudah dihapus.</string>
+
     <!-- Aksesibilitas -->
     <string name="cd_logo">Logo HafalanKu</string>
     <string name="cd_ilustrasi">Ilustrasi</string>

@@ -38,5 +38,11 @@
             android:name=".ui.main.MainActivity"
             android:exported="false" />
 
+        <!-- Minggu 2: form tambah/edit setoran -->
+        <activity
+            android:name=".ui.form.FormSetoranActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 </manifest>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "803374627429",
+    "project_id": "hafalanku-13df0",
+    "storage_bucket": "hafalanku-13df0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:803374627429:android:6a1d04df80366b54faa48c",
+        "android_client_info": {
+          "package_name": "com.hafalanku.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwEnDbM3j6yVMrAatgUDihtmkfglp39Rs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -14,12 +14,12 @@ notifikasi pengingat.
 | No | Fitur | Status |
 |---|---|---|
 | 1 | Autentikasi (registrasi, login, sesi tersimpan, logout) | ✅ Minggu 1 |
-| 2 | CRUD data Setoran dengan Firestore | ⏳ Minggu 2 |
-| 3 | Pencarian dan filter (surah, juz, status) | ⏳ Minggu 2 |
+| 2 | CRUD data Setoran dengan Firestore (real-time, bisa offline) | ✅ Minggu 2 |
+| 3 | Pencarian (surah, juz, catatan) dan filter status | ✅ Minggu 2 |
 | 4 | Halaman detail dan navigasi (BottomNavigationView) | 🟡 Navigasi siap, detail Minggu 3 |
 | 5 | Notifikasi lokal terjadwal untuk pengingat murajaah | ⏳ Minggu 3 |
-| 6 | UI Material Design + loading/empty/error state | 🟡 Berjalan |
-| 7 | Validasi input dan penanganan error jaringan | 🟡 Form auth selesai |
+| 6 | UI Material Design + loading/empty/error state | 🟡 Daftar setoran selesai |
+| 7 | Validasi input dan penanganan error jaringan | 🟡 Form auth & setoran selesai |
 | 8 | Signed APK + GitHub Releases | ⏳ Minggu 4 |
 
 ## Teknologi
@@ -38,17 +38,18 @@ notifikasi pengingat.
 ```
 app/src/main/java/com/hafalanku/app/
 ├── data/
-│   ├── model/          # Data class (User, Setoran)
-│   └── repository/     # Akses Firebase (AuthRepository)
-├── viewmodel/          # AuthViewModel
+│   ├── model/          # User, Setoran, StatusKelancaran, DataSurah
+│   └── repository/     # AuthRepository, SetoranRepository
+├── viewmodel/          # Auth, Setoran, FormSetoran + UiState
 ├── ui/
 │   ├── splash/         # Cek sesi login
 │   ├── auth/           # Login & Register
 │   ├── main/           # MainActivity + BottomNavigation
-│   ├── setoran/        # Daftar setoran
+│   ├── setoran/        # Daftar setoran + adapter RecyclerView
+│   ├── form/           # Form tambah/edit/hapus setoran
 │   ├── murajaah/       # Jadwal murajaah
 │   └── profil/         # Profil & logout
-└── utils/              # Resource, Validator, FirebaseErrorMapper
+└── utils/              # Resource, Event, Validator, TanggalUtil, SetoranFilter, FirebaseErrorMapper
 ```
 
 ## Dokumentasi

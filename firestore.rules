@@ -8,13 +8,28 @@ service cloud.firestore {
                          && request.auth.uid == userId;
     }
 
-    // Setoran (dipakai mulai Minggu 2):
-    // tiap pengguna hanya bisa mengelola setorannya sendiri
+    // Setoran: tiap pengguna hanya bisa mengelola setorannya sendiri
     match /setoran/{setoranId} {
-      allow create: if request.auth != null
-                    && request.resource.data.userId == request.auth.uid;
-      allow read, update, delete: if request.auth != null
-                    && resource.data.userId == request.auth.uid;
+
+      // Validasi data di sisi server (lapisan kedua setelah validasi form)
+      function dataValid() {
+        let d = request.resource.data;
+        return d.userId == request.auth.uid
+          && d.surah is string && d.surah.size() > 0
+          && d.nomorSurah is int && d.nomorSurah >= 1 && d.nomorSurah <= 114
+          && d.ayatAwal is int && d.ayatAwal >= 1
+          && d.ayatAkhir is int && d.ayatAkhir >= d.ayatAwal
+          && d.juz is int && d.juz >= 1 && d.juz <= 30
+          && d.status in ['LANCAR', 'KURANG_LANCAR', 'ULANG'];
+      }
+
+      allow read, delete: if request.auth != null
+                          && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && dataValid();
+      // Update hanya oleh pemilik, dan pemilik data tidak boleh diganti
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && dataValid();
     }
   }
 }

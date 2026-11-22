@@ -23,4 +23,12 @@
 
     <color name="putih">#FFFFFF</color>
     <color name="merah_error">#B3261E</color>
+
+    <!-- Warna status kelancaran (Minggu 2) -->
+    <color name="status_lancar">#1B5E20</color>
+    <color name="status_lancar_latar">#DCEFD9</color>
+    <color name="status_kurang">#8A5300</color>
+    <color name="status_kurang_latar">#FFEFC7</color>
+    <color name="status_ulang">#B3261E</color>
+    <color name="status_ulang_latar">#F9DEDC</color>
 </resources>
