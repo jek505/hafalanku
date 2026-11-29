@@ -31,4 +31,9 @@
     <color name="status_kurang_latar">#FFEFC7</color>
     <color name="status_ulang">#B3261E</color>
     <color name="status_ulang_latar">#F9DEDC</color>
+
+    <!-- Warna teks waktu murajaah (Minggu 3), versi gelap ada di values-night -->
+    <color name="teks_terlambat">#B3261E</color>
+    <color name="teks_hari_ini">#2E7D32</color>
+    <color name="teks_akan_datang">#5F665C</color>
 </resources>

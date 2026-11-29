@@ -16,10 +16,10 @@ notifikasi pengingat.
 | 1 | Autentikasi (registrasi, login, sesi tersimpan, logout) | ✅ Minggu 1 |
 | 2 | CRUD data Setoran dengan Firestore (real-time, bisa offline) | ✅ Minggu 2 |
 | 3 | Pencarian (surah, juz, catatan) dan filter status | ✅ Minggu 2 |
-| 4 | Halaman detail dan navigasi (BottomNavigationView) | 🟡 Navigasi siap, detail Minggu 3 |
-| 5 | Notifikasi lokal terjadwal untuk pengingat murajaah | ⏳ Minggu 3 |
-| 6 | UI Material Design + loading/empty/error state | 🟡 Daftar setoran selesai |
-| 7 | Validasi input dan penanganan error jaringan | 🟡 Form auth & setoran selesai |
+| 4 | Halaman detail dan navigasi (BottomNavigationView) | ✅ Minggu 3 |
+| 5 | Notifikasi lokal terjadwal (WorkManager) + izin runtime | ✅ Minggu 3 |
+| 6 | UI Material Design + loading/empty/error state + dark mode | ✅ Minggu 3 |
+| 7 | Validasi input dan penanganan error jaringan | ✅ Minggu 3 |
 | 8 | Signed APK + GitHub Releases | ⏳ Minggu 4 |
 
 ## Teknologi
@@ -47,10 +47,23 @@ app/src/main/java/com/hafalanku/app/
 │   ├── main/           # MainActivity + BottomNavigation
 │   ├── setoran/        # Daftar setoran + adapter RecyclerView
 │   ├── form/           # Form tambah/edit/hapus setoran
-│   ├── murajaah/       # Jadwal murajaah
+│   ├── detail/         # Halaman detail setoran
+│   ├── common/         # Dialog murajaah (dipakai bersama)
+│   ├── murajaah/       # Jadwal murajaah (terlambat, hari ini, akan datang)
 │   └── profil/         # Profil & logout
+├── notifikasi/         # WorkManager, channel, izin, pengaturan pengingat
 └── utils/              # Resource, Event, Validator, TanggalUtil, SetoranFilter, FirebaseErrorMapper
 ```
+
+## Cara Kerja Jadwal Murajaah
+
+| Status | Jadwal setelah setoran | Setelah murajaah ke-n |
+|---|---|---|
+| Lancar | +7 hari | +7, 14, 21, lalu 28 hari (makin jarang) |
+| Kurang lancar | +3 hari | +3 hari |
+| Perlu diulang | +1 hari | +1 hari |
+
+Pengingat harian dikirim lewat notifikasi lokal pada jam yang dipilih pengguna (default 05.30).
 
 ## Dokumentasi
 

@@ -40,10 +40,17 @@ class MainActivity : AppCompatActivity() {
         // Hanya pilih tab awal saat pertama kali dibuka.
         // Saat layar diputar, fragment lama dipulihkan otomatis oleh Android.
         if (savedInstanceState == null) {
-            binding.bottomNav.selectedItemId = R.id.nav_setoran
+            // Dibuka dari notifikasi pengingat -> langsung ke tab Murajaah
+            val dariNotifikasi = intent.getStringExtra(EXTRA_BUKA_TAB) == TAB_MURAJAAH
+            binding.bottomNav.selectedItemId = if (dariNotifikasi) R.id.nav_murajaah else R.id.nav_setoran
         } else {
             supportActionBar?.title = binding.bottomNav.menu
                 .findItem(binding.bottomNav.selectedItemId)?.title
         }
+    }
+
+    companion object {
+        const val EXTRA_BUKA_TAB = "extra_buka_tab"
+        const val TAB_MURAJAAH = "murajaah"
     }
 }

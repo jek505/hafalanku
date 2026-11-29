@@ -161,7 +161,7 @@ class FormSetoranActivity : AppCompatActivity() {
             binding.tvPratinjauJadwal.visibility = View.GONE
             return
         }
-        val jadwal = status.hitungJadwalMurajaah(TanggalUtil.utcKeLokal(viewModel.tanggalDipilihUtc))
+        val jadwal = viewModel.hitungJadwal(status, TanggalUtil.utcKeLokal(viewModel.tanggalDipilihUtc))
         binding.tvPratinjauJadwal.text = getString(R.string.format_murajaah, TanggalUtil.format(jadwal))
         binding.tvPratinjauJadwal.visibility = View.VISIBLE
     }
@@ -236,7 +236,7 @@ class FormSetoranActivity : AppCompatActivity() {
             tanggalSetoran = Timestamp(tanggal),
             status = status.name,
             catatan = binding.etCatatan.text.toString().trim(),
-            jadwalMurajaah = Timestamp(status.hitungJadwalMurajaah(tanggal))
+            jadwalMurajaah = Timestamp(viewModel.hitungJadwal(status, tanggal))
         )
         viewModel.simpan(setoran)
     }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna untuk mode gelap: dibuat lebih terang agar tetap terbaca -->
+<resources>
+    <color name="teks_terlambat">#F2B8B5</color>
+    <color name="teks_hari_ini">#81C784</color>
+    <color name="teks_akan_datang">#B5BBB0</color>
+</resources>

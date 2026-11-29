@@ -6,10 +6,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.hafalanku.app.data.model.Setoran
+import com.hafalanku.app.data.model.StatusKelancaran
 import com.hafalanku.app.data.repository.SetoranRepository
 import com.hafalanku.app.utils.Event
 import com.hafalanku.app.utils.Resource
 import kotlinx.coroutines.launch
+import java.util.Date
 
 /**
  * ViewModel form tambah/edit setoran.
@@ -40,6 +42,19 @@ class FormSetoranViewModel : ViewModel() {
 
     private val _sedangProses = MutableLiveData(false)
     val sedangProses: LiveData<Boolean> = _sedangProses
+
+    /**
+     * Jadwal murajaah untuk data yang sedang diisi.
+     * - Setoran baru / belum pernah dimurajaah: dihitung dari tanggal setoran.
+     * - Sudah pernah dimurajaah: jadwal lama dipertahankan,
+     *   karena jadwalnya sudah ditentukan oleh riwayat murajaah (Minggu 3).
+     */
+    fun hitungJadwal(status: StatusKelancaran, tanggalSetoran: Date): Date {
+        val asal = setoranAsal
+        val jadwalLama = asal?.jadwalMurajaah?.toDate()
+        return if (asal != null && asal.jumlahMurajaah > 0 && jadwalLama != null) jadwalLama
+        else status.hitungJadwalMurajaah(tanggalSetoran)
+    }
 
     fun muat(id: String) {
         if (_muatState.value != null) return // sudah dimuat sebelumnya

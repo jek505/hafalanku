@@ -18,6 +18,7 @@ import com.hafalanku.app.R
 import com.hafalanku.app.data.model.Setoran
 import com.hafalanku.app.data.model.StatusKelancaran
 import com.hafalanku.app.databinding.FragmentSetoranBinding
+import com.hafalanku.app.ui.detail.DetailSetoranActivity
 import com.hafalanku.app.ui.form.FormSetoranActivity
 import com.hafalanku.app.utils.Resource
 import com.hafalanku.app.viewmodel.SetoranUiState
@@ -35,7 +36,7 @@ class SetoranFragment : Fragment() {
     private val viewModel: SetoranViewModel by viewModels()
 
     private val adapter = SetoranAdapter(
-        onKlik = { bukaForm(it.id) },          // ketuk = edit
+        onKlik = { bukaDetail(it.id) },        // ketuk = buka detail (Minggu 3)
         onTahan = { konfirmasiHapus(it) }      // tekan lama = hapus
     )
 
@@ -141,6 +142,12 @@ class SetoranFragment : Fragment() {
     private fun bukaForm(idSetoran: String?) {
         val intent = Intent(requireContext(), FormSetoranActivity::class.java)
         if (idSetoran != null) intent.putExtra(FormSetoranActivity.EXTRA_ID_SETORAN, idSetoran)
+        startActivity(intent)
+    }
+
+    private fun bukaDetail(idSetoran: String) {
+        val intent = Intent(requireContext(), DetailSetoranActivity::class.java)
+            .putExtra(DetailSetoranActivity.EXTRA_ID_SETORAN, idSetoran)
         startActivity(intent)
     }
 

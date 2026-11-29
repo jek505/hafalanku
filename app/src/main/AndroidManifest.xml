@@ -5,6 +5,9 @@
     <!-- Wajib untuk Firebase -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Minggu 3: izin notifikasi (wajib diminta saat runtime di Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -36,6 +39,11 @@
 
         <activity
             android:name=".ui.main.MainActivity"
+            android:exported="false" />
+
+        <!-- Minggu 3: halaman detail setoran -->
+        <activity
+            android:name=".ui.detail.DetailSetoranActivity"
             android:exported="false" />
 
         <!-- Minggu 2: form tambah/edit setoran -->

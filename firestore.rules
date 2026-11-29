@@ -23,8 +23,12 @@ service cloud.firestore {
           && d.status in ['LANCAR', 'KURANG_LANCAR', 'ULANG'];
       }
 
-      allow read, delete: if request.auth != null
-                          && resource.data.userId == request.auth.uid;
+      // read: "resource == null" mengizinkan membaca dokumen yang sudah dihapus
+      // (dibutuhkan halaman detail yang memantau data secara real-time)
+      allow read: if request.auth != null
+                  && (resource == null || resource.data.userId == request.auth.uid);
+      allow delete: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
       allow create: if request.auth != null && dataValid();
       // Update hanya oleh pemilik, dan pemilik data tidak boleh diganti
       allow update: if request.auth != null

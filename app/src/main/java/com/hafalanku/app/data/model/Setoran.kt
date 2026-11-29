@@ -25,6 +25,9 @@ data class Setoran(
     var status: String = StatusKelancaran.LANCAR.name,
     var catatan: String = "",
     var jadwalMurajaah: Timestamp? = null,
+    // Minggu 3: riwayat murajaah
+    var jumlahMurajaah: Int = 0,
+    var terakhirMurajaah: Timestamp? = null,
     @ServerTimestamp
     var createdAt: Timestamp? = null
 ) {

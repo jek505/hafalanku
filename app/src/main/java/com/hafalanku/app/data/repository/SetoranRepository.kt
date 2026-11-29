@@ -1,19 +1,23 @@
 package com.hafalanku.app.data.repository
 
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.hafalanku.app.R
 import com.hafalanku.app.data.model.Setoran
+import com.hafalanku.app.data.model.StatusKelancaran
 import com.hafalanku.app.utils.FirebaseErrorMapper
 import com.hafalanku.app.utils.Resource
+import com.hafalanku.app.utils.TanggalUtil
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.Date
 
 /**
- * Semua operasi CRUD setoran ke Firestore (ketentuan 3.2).
+ * Semua operasi data setoran ke Firestore (ketentuan 3.2).
  *
  * Firestore punya cache offline bawaan: data tetap tampil dan bisa
  * ditambah walau tanpa internet, lalu tersinkron otomatis saat online.
@@ -57,7 +61,29 @@ class SetoranRepository(
         awaitClose { listener.remove() }
     }
 
-    /** READ satu data, dipakai saat membuka form edit */
+    /**
+     * READ satu data secara real-time, dipakai halaman detail (Minggu 3).
+     * Setelah data diedit, halaman detail otomatis ikut berubah.
+     */
+    fun pantauSatu(id: String): Flow<Resource<Setoran>> = callbackFlow {
+        trySend(Resource.Loading)
+
+        val listener = koleksi.document(id).addSnapshotListener { snapshot, error ->
+            if (error != null) {
+                trySend(Resource.Error(FirebaseErrorMapper.map(error)))
+                return@addSnapshotListener
+            }
+            val setoran = snapshot?.takeIf { it.exists() }?.toObject(Setoran::class.java)
+            trySend(
+                if (setoran != null) Resource.Success(setoran)
+                else Resource.Error(R.string.error_setoran_tidak_ada)
+            )
+        }
+
+        awaitClose { listener.remove() }
+    }
+
+    /** READ satu data sekali ambil, dipakai saat membuka form edit */
     suspend fun ambilSetoran(id: String): Resource<Setoran> = try {
         val dokumen = koleksi.document(id).get().await()
         val setoran = dokumen.toObject(Setoran::class.java)
@@ -65,6 +91,24 @@ class SetoranRepository(
         else Resource.Success(setoran)
     } catch (e: Exception) {
         Resource.Error(FirebaseErrorMapper.map(e))
+    }
+
+    /**
+     * Mengambil hafalan yang jadwal murajaahnya sudah tiba (sampai batas waktu).
+     * Dipakai oleh pengingat notifikasi yang berjalan di latar belakang.
+     * Jika offline, Firestore otomatis memakai data cache.
+     */
+    suspend fun ambilJatuhTempo(batas: Date): Resource<List<Setoran>> {
+        val uid = auth.currentUser?.uid ?: return Resource.Error(R.string.error_sesi_habis)
+        return try {
+            val snapshot = koleksi.whereEqualTo(Setoran.FIELD_USER_ID, uid).get().await()
+            val daftar = snapshot.toObjects(Setoran::class.java)
+                .filter { setoran -> setoran.jadwalMurajaah?.toDate()?.let { !it.after(batas) } == true }
+                .sortedBy { it.jadwalMurajaah }
+            Resource.Success(daftar)
+        } catch (e: Exception) {
+            Resource.Error(FirebaseErrorMapper.map(e))
+        }
     }
 
     /**
@@ -87,6 +131,24 @@ class SetoranRepository(
         } catch (e: Exception) {
             Resource.Error(FirebaseErrorMapper.map(e))
         }
+    }
+
+    /**
+     * UPDATE khusus: menandai hafalan sudah dimurajaah hari ini (Minggu 3).
+     * Status diperbarui sesuai kelancaran terbaru, lalu jadwal berikutnya dihitung ulang.
+     */
+    suspend fun selesaiMurajaah(setoran: Setoran, statusBaru: StatusKelancaran): Resource<Boolean> {
+        val sekarang = Date()
+        val murajaahKe = setoran.jumlahMurajaah + 1
+        val jadwalBaru = statusBaru.jadwalSetelahMurajaah(TanggalUtil.awalHari(sekarang), murajaahKe)
+
+        val diperbarui = setoran.copy(
+            status = statusBaru.name,
+            jumlahMurajaah = murajaahKe,
+            terakhirMurajaah = Timestamp(sekarang),
+            jadwalMurajaah = Timestamp(jadwalBaru)
+        )
+        return simpan(diperbarui)
     }
 
     /** DELETE, dengan pola yang sama seperti simpan() */

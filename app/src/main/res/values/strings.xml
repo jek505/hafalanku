@@ -112,6 +112,56 @@
     <string name="error_akses_ditolak">Akses ditolak. Pastikan kamu sudah masuk.</string>
     <string name="error_setoran_tidak_ada">Data setoran tidak ditemukan atau sudah dihapus.</string>
 
+    <!-- Detail setoran (Minggu 3) -->
+    <string name="judul_detail_setoran">Detail Setoran</string>
+    <string name="edit">Edit</string>
+    <string name="format_ayat_juz">Ayat %1$s · Juz %2$d</string>
+    <string name="format_info_surah">Surah ke-%1$d · %2$d ayat</string>
+    <string name="label_jadwal_murajaah">Murajaah berikutnya</string>
+    <string name="label_jumlah_murajaah">Sudah dimurajaah</string>
+    <string name="label_terakhir_murajaah">Terakhir murajaah</string>
+    <string name="label_catatan_detail">Catatan</string>
+    <string name="format_jumlah_murajaah">%1$d kali</string>
+    <string name="belum_pernah">Belum pernah</string>
+    <string name="tidak_ada_catatan">Tidak ada catatan</string>
+    <string name="tandai_selesai_murajaah">Tandai sudah murajaah</string>
+
+    <!-- Jadwal murajaah (Minggu 3) -->
+    <string name="kategori_terlambat">Terlambat</string>
+    <string name="kategori_hari_ini">Hari ini</string>
+    <string name="kategori_akan_datang">Akan datang</string>
+    <string name="format_judul_kelompok">%1$s (%2$d)</string>
+    <string name="waktu_terlambat">Terlambat %1$d hari</string>
+    <string name="waktu_hari_ini">Hari ini</string>
+    <string name="waktu_besok">Besok</string>
+    <string name="waktu_hari_lagi">%1$d hari lagi</string>
+    <string name="selesai">Selesai</string>
+    <string name="dialog_murajaah_judul">Seberapa lancar murajaah %1$s : %2$s?</string>
+    <string name="murajaah_berhasil">Murajaah dicatat. Jadwal berikutnya sudah diperbarui.</string>
+    <string name="murajaah_offline">Murajaah dicatat di perangkat. Akan tersinkron saat online.</string>
+
+    <!-- Pengingat & notifikasi (Minggu 3) -->
+    <string name="pengingat_judul">Pengingat murajaah</string>
+    <string name="pengingat_deskripsi">Notifikasi harian berisi hafalan yang perlu dimurajaah</string>
+    <string name="label_jam_pengingat">Jam pengingat</string>
+    <string name="pengingat_aktif_pesan">Pengingat aktif setiap hari pukul %1$s</string>
+    <string name="kirim_notifikasi_uji">Kirim notifikasi uji</string>
+    <string name="notif_uji_dikirim">Notifikasi uji dikirim. Cek bilah notifikasi.</string>
+    <string name="izin_judul">Izinkan notifikasi?</string>
+    <string name="izin_alasan">HafalanKu butuh izin notifikasi untuk mengingatkan jadwal murajaah setiap hari. Tanpa izin ini, aplikasi tetap bisa dipakai, hanya pengingatnya yang tidak muncul.</string>
+    <string name="izinkan">Izinkan</string>
+    <string name="izin_ditolak">Izin notifikasi ditolak. Pengingat tidak aktif.</string>
+    <string name="buka_pengaturan">Pengaturan</string>
+    <string name="izin_dicabut">Izin notifikasi dimatikan dari pengaturan HP. Pengingat tidak akan muncul.</string>
+    <string name="channel_nama">Pengingat murajaah</string>
+    <string name="channel_deskripsi">Pengingat harian hafalan yang perlu dimurajaah</string>
+    <string name="notif_judul">Waktunya murajaah</string>
+    <string name="notif_isi">%1$d hafalan perlu dimurajaah hari ini.</string>
+    <string name="notif_terlambat">%1$d di antaranya sudah terlambat.</string>
+    <string name="notif_lainnya">dan %1$d lainnya</string>
+    <string name="notif_uji_judul">Notifikasi HafalanKu berfungsi</string>
+    <string name="notif_uji_kosong">Tidak ada hafalan yang perlu dimurajaah hari ini.</string>
+
     <!-- Aksesibilitas -->
     <string name="cd_logo">Logo HafalanKu</string>
     <string name="cd_ilustrasi">Ilustrasi</string>
