@@ -5,12 +5,18 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.auth.FirebaseAuth
+import com.hafalanku.app.data.model.User
+import com.hafalanku.app.data.repository.AdminRepository
 import com.hafalanku.app.databinding.ActivityLoginBinding
+import com.hafalanku.app.ui.admin.AdminMainActivity
 import com.hafalanku.app.ui.main.MainActivity
 import com.hafalanku.app.utils.Resource
 import com.hafalanku.app.utils.Validator
 import com.hafalanku.app.viewmodel.AuthViewModel
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
@@ -69,10 +75,17 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun goToMain() {
-        val intent = Intent(this, MainActivity::class.java).apply {
-            // Hapus riwayat layar agar back tidak kembali ke login
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        lifecycleScope.launch {
+            val uid = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
+            val role = AdminRepository().ambilRolePengguna(uid)
+            val tujuan = if (role == User.ROLE_ADMIN) {
+                Intent(this@LoginActivity, AdminMainActivity::class.java)
+            } else {
+                Intent(this@LoginActivity, MainActivity::class.java)
+            }
+            tujuan.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(tujuan)
+            finish()
         }
-        startActivity(intent)
     }
 }

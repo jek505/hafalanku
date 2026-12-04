@@ -58,6 +58,7 @@ class AuthRepository(
                     "uid" to user.uid,
                     "nama" to nama,
                     "email" to email,
+                    "role" to com.hafalanku.app.data.model.User.ROLE_SANTRI,
                     "createdAt" to FieldValue.serverTimestamp()
                 )
                 db.collection(COLLECTION_USERS).document(user.uid).set(data).await()

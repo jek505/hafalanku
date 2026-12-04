@@ -1,16 +1,32 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.HafalanKu" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/hijau_utama_gelap</item>
-        <item name="colorOnPrimary">@color/hijau_on_gelap</item>
-        <item name="colorPrimaryContainer">@color/hijau_container_gelap</item>
-        <item name="colorOnPrimaryContainer">@color/hijau_container</item>
-        <item name="colorSecondary">@color/emas</item>
-        <item name="colorOnSecondary">@color/emas_on</item>
-        <item name="android:colorBackground">@color/background_gelap</item>
-        <item name="colorSurface">@color/surface_gelap</item>
-        <item name="colorOnSurface">@color/teks_gelap</item>
-        <item name="colorOnSurfaceVariant">@color/teks_sekunder_gelap</item>
-        <item name="android:statusBarColor" tools:targetApi="l">@color/background_gelap</item>
-        <item name="android:windowLightStatusBar">false</item>
+<resources>
+    <style name="Theme.HafalanKu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/emerald_primary</item>
+        <item name="colorOnPrimary">@color/emerald_on_primary</item>
+        <item name="colorPrimaryContainer">@color/emerald_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/emerald_on_primary_container</item>
+
+        <item name="colorSecondary">@color/gold_secondary</item>
+        <item name="colorOnSecondary">@color/gold_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/gold_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/gold_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/surface_bg</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline_soft</item>
+
+        <item name="android:statusBarColor">@color/emerald_primary_dark</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+
+        <!-- Komponen Material 3 Global -->
+        <item name="materialButtonStyle">@style/Widget.HafalanKu.Button</item>
+        <item name="textInputStyle">@style/Widget.HafalanKu.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.HafalanKu.CardView</item>
+        <item name="bottomNavigationStyle">@style/Widget.HafalanKu.BottomNav</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.HafalanKu.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.HafalanKu.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.HafalanKu.Large</item>
     </style>
 </resources>

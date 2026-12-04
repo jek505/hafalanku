@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Warna untuk mode gelap: dibuat lebih terang agar tetap terbaca -->
 <resources>
-    <color name="teks_terlambat">#F2B8B5</color>
-    <color name="teks_hari_ini">#81C784</color>
-    <color name="teks_akan_datang">#B5BBB0</color>
+    <!-- Palet Dark Mode: Deep Slate Emerald -->
+    <color name="emerald_primary">#4FD1A5</color>
+    <color name="emerald_primary_dark">#083328</color>
+    <color name="emerald_primary_container">#144A3B</color>
+    <color name="emerald_on_primary">#003828</color>
+    <color name="emerald_on_primary_container">#C8F5E5</color>
+
+    <color name="gold_secondary">#E6B94D</color>
+    <color name="gold_secondary_container">#4F3A00</color>
+    <color name="gold_on_secondary">#3A2900</color>
+    <color name="gold_on_secondary_container">#FFEAAD</color>
+
+    <!-- Permukaan & Latar Belakang -->
+    <color name="surface_bg">#0E1614</color>
+    <color name="surface_card">#16221F</color>
+    <color name="surface_variant">#1E2E2A</color>
+    <color name="outline_soft">#2B403A</color>
+    <color name="text_primary">#E8F2EE</color>
+    <color name="text_secondary">#9FB5AD</color>
+
+    <!-- Warna Status Kelancaran & Jadwal Murajaah -->
+    <color name="teks_hari_ini">#81C995</color>
+    <color name="bg_hari_ini">#163522</color>
+    <color name="teks_terlambat">#F28B82</color>
+    <color name="bg_terlambat">#3F1D1B</color>
+    <color name="teks_kurang_lancar">#FDD663</color>
+    <color name="bg_kurang_lancar">#3E2F0E</color>
+    <color name="teks_akan_datang">#7CE0BE</color>
+    <color name="bg_akan_datang">#14382D</color>
 </resources>

@@ -2,20 +2,21 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg">
 
-    <!-- Pencarian (ketentuan 3.3) -->
+    <!-- Pencarian -->
     <androidx.appcompat.widget.SearchView
         android:id="@+id/searchView"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_badge"
-        android:backgroundTint="?attr/colorSurfaceVariant"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_stat_box"
         app:iconifiedByDefault="false"
         app:queryBackground="@android:color/transparent"
         app:queryHint="@string/cari_setoran"
+        app:searchIcon="@drawable/ic_cari"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -25,7 +26,7 @@
         android:id="@+id/scrollFilter"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -71,13 +72,13 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- Daftar setoran (ketentuan 3.2 - Read) -->
+    <!-- Daftar setoran -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSetoran"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingTop="4dp"
+        android:paddingTop="6dp"
         android:paddingBottom="88dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -92,6 +93,7 @@
         android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="gone"
+        app:indicatorColor="@color/emerald_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -115,16 +117,18 @@
             android:id="@+id/ivState"
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:alpha="0.6"
+            android:alpha="0.7"
             android:contentDescription="@string/cd_ilustrasi"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@color/emerald_primary" />
 
         <TextView
             android:id="@+id/tvStateJudul"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:textAppearance="?attr/textAppearanceTitleMedium" />
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvStatePesan"
@@ -133,7 +137,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textColor="@color/text_secondary" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCobaLagi"
@@ -142,17 +146,21 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/coba_lagi"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:cornerRadius="12dp" />
     </LinearLayout>
 
-    <!-- Tombol tambah (ketentuan 3.2 - Create) -->
+    <!-- Tombol tambah -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabTambah"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="20dp"
         android:contentDescription="@string/tambah_setoran"
         android:src="@drawable/ic_tambah"
+        app:backgroundTint="@color/emerald_primary"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.HafalanKu.Medium"
+        app:tint="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

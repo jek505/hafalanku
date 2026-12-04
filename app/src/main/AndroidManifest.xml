@@ -41,6 +41,15 @@
             android:name=".ui.main.MainActivity"
             android:exported="false" />
 
+        <!-- Panel Admin Pembimbing / Ustadz -->
+        <activity
+            android:name=".ui.admin.AdminMainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.admin.AdminHafalanSantriActivity"
+            android:exported="false" />
+
         <!-- Minggu 3: halaman detail setoran -->
         <activity
             android:name=".ui.detail.DetailSetoranActivity"

@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">HafalanKu</string>
     <string name="app_tagline">Catat setoran, jaga murajaah</string>
+    <string name="angka_nol">0</string>
 
     <!-- Login -->
     <string name="login_judul">Assalamu\'alaikum</string>
@@ -57,6 +58,29 @@
     <string name="logout_judul">Keluar dari akun?</string>
     <string name="logout_pesan">Kamu perlu masuk lagi untuk melihat data hafalanmu.</string>
     <string name="batal">Batal</string>
+
+    <!-- Ringkasan statistik profil (Minggu 4) -->
+    <string name="statistik_judul">Ringkasan Hafalan</string>
+    <string name="statistik_total_setoran">Total Setoran</string>
+    <string name="statistik_total_ayat">Total Ayat</string>
+    <string name="statistik_lancar">Status Lancar</string>
+    <string name="statistik_perlu_murajaah">Perlu Murajaah</string>
+    <string name="versi_aplikasi">HafalanKu v1.0.0</string>
+
+    <!-- Panel Admin / Pembimbing (Final) -->
+    <string name="admin_subjudul">Panel Pembimbing · HafalanKu</string>
+    <string name="admin_default_nama">Admin Pembimbing</string>
+    <string name="admin_santri_default_nama">Santri HafalanKu</string>
+    <string name="admin_daftar_santri">Daftar Santri</string>
+    <string name="admin_cari_santri">Cari nama atau email santri</string>
+    <string name="admin_jumlah_santri">%1$d Santri Terdaftar</string>
+    <string name="admin_santri_kosong">Belum ada santri yang terdaftar.</string>
+    <string name="admin_santri_tidak_ditemukan">Santri tidak ditemukan.</string>
+    <string name="admin_judul_cek_hafalan">Cek Hafalan Santri</string>
+    <string name="admin_hafalan_kosong">Santri ini belum mencatat setoran hafalan.</string>
+    <string name="admin_label_ayat">Ayat</string>
+    <string name="admin_format_murajaah">Murajaah: %1$s · %2$dx</string>
+    <string name="admin_format_catatan">\"%1$s\"</string>
 
     <!-- Daftar setoran (Minggu 2) -->
     <string name="cari_setoran">Cari surah, juz, atau catatan</string>

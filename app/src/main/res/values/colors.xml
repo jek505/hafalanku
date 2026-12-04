@@ -1,39 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Hijau sebagai warna utama, emas sebagai aksen -->
-    <color name="hijau_utama">#2E7D32</color>
-    <color name="hijau_container">#C8E6C9</color>
-    <color name="hijau_on_container">#0A2E0C</color>
-    <color name="emas">#F9A825</color>
-    <color name="emas_on">#3E2A00</color>
+    <!-- Palet Utama: Emerald Islami & Aksen Emas Hangat -->
+    <color name="emerald_primary">#0F6E56</color>
+    <color name="emerald_primary_dark">#094D3C</color>
+    <color name="emerald_primary_container">#D4F3E8</color>
+    <color name="emerald_on_primary">#FFFFFF</color>
+    <color name="emerald_on_primary_container">#06382B</color>
 
-    <color name="background_terang">#F8FAF5</color>
-    <color name="surface_terang">#FFFFFF</color>
-    <color name="teks_terang">#1A1C19</color>
-    <color name="teks_sekunder_terang">#5F665C</color>
+    <color name="gold_secondary">#B8860B</color>
+    <color name="gold_secondary_container">#FFF3D1</color>
+    <color name="gold_on_secondary">#FFFFFF</color>
+    <color name="gold_on_secondary_container">#4A3400</color>
 
-    <!-- Versi mode gelap -->
-    <color name="hijau_utama_gelap">#81C784</color>
-    <color name="hijau_on_gelap">#003909</color>
-    <color name="hijau_container_gelap">#1B5E20</color>
-    <color name="background_gelap">#121411</color>
-    <color name="surface_gelap">#1C1F1B</color>
-    <color name="teks_gelap">#E2E3DD</color>
-    <color name="teks_sekunder_gelap">#B5BBB0</color>
+    <!-- Permukaan & Latar Belakang -->
+    <color name="surface_bg">#F5FAF8</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_variant">#E6F0EC</color>
+    <color name="outline_soft">#CEE0D9</color>
+    <color name="text_primary">#13241F</color>
+    <color name="text_secondary">#526B63</color>
 
-    <color name="putih">#FFFFFF</color>
-    <color name="merah_error">#B3261E</color>
-
-    <!-- Warna status kelancaran (Minggu 2) -->
-    <color name="status_lancar">#1B5E20</color>
-    <color name="status_lancar_latar">#DCEFD9</color>
-    <color name="status_kurang">#8A5300</color>
-    <color name="status_kurang_latar">#FFEFC7</color>
-    <color name="status_ulang">#B3261E</color>
-    <color name="status_ulang_latar">#F9DEDC</color>
-
-    <!-- Warna teks waktu murajaah (Minggu 3), versi gelap ada di values-night -->
-    <color name="teks_terlambat">#B3261E</color>
-    <color name="teks_hari_ini">#2E7D32</color>
-    <color name="teks_akan_datang">#5F665C</color>
+    <!-- Warna Status Kelancaran & Jadwal Murajaah -->
+    <color name="teks_hari_ini">#137333</color>
+    <color name="bg_hari_ini">#E6F4EA</color>
+    <color name="teks_terlambat">#C5221F</color>
+    <color name="bg_terlambat">#FCE8E6</color>
+    <color name="teks_kurang_lancar">#B06000</color>
+    <color name="bg_kurang_lancar">#FEF7E0</color>
+    <color name="teks_akan_datang">#0F6E56</color>
+    <color name="bg_akan_datang">#E0F2EC</color>
 </resources>

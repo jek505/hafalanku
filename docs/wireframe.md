@@ -1,135 +1,100 @@
-# Wireframe HafalanKu
+# Wireframe & Alur Navigasi HafalanKu
 
-Alur navigasi:
+Dokumen ini merangkum alur navigasi utama dan tata letak setiap layar pada aplikasi **HafalanKu**.
 
-```
-Splash ──(belum login)──> Login <──> Register
-   │                        │
-   └──(sudah login)──> Main (Bottom Navigation)
-                          ├── Setoran ──> Detail Setoran ──> Form Edit
-                          │      └──(+)──> Form Tambah
-                          ├── Murajaah
-                          └── Profil ──(logout)──> Login
-```
-
-## 1. Login
+## 1. Alur Navigasi Aplikasi
 
 ```
-┌───────────────────────────┐
-│          [ LOGO ]         │
-│     Assalamu'alaikum      │
-│ Masuk untuk melanjutkan…  │
-│ ┌───────────────────────┐ │
-│ │ Email                 │ │
-│ └───────────────────────┘ │
-│ ┌───────────────────────┐ │
-│ │ Password          👁  │ │
-│ └───────────────────────┘ │
-│ ┌───────────────────────┐ │
-│ │        MASUK          │ │
-│ └───────────────────────┘ │
-│  Belum punya akun? Daftar │
-└───────────────────────────┘
+[SplashActivity]
+   ├── (Belum login) ──► [LoginActivity] ◄──► [RegisterActivity]
+   │                           │
+   └── (Sudah login) ──────────┴──► [MainActivity (BottomNavigationView)]
+                                        ├── Tab 1: SetoranFragment
+                                        │     ├── FAB (+) ──► [FormSetoranActivity (Tambah)]
+                                        │     ├── Klik kartu ──► [DetailSetoranActivity]
+                                        │     │                     ├── Edit ──► [FormSetoranActivity (Edit)]
+                                        │     │                     ├── Hapus (Dialog Konfirmasi)
+                                        │     │                     └── Tandai Murajaah (DialogMurajaah)
+                                        │     └── Tekan lama ──► Dialog Hapus
+                                        ├── Tab 2: MurajaahFragment
+                                        │     ├── Klik kartu ──► [DetailSetoranActivity]
+                                        │     └── Tombol Selesai ──► DialogMurajaah
+                                        └── Tab 3: ProfilFragment
+                                              ├── Ringkasan Statistik Hafalan
+                                              ├── Pengaturan Pengingat (Switch + TimePicker + Uji Notifikasi)
+                                              └── Keluar ──► [LoginActivity]
 ```
 
-## 2. Register
+## 2. Sketsa Tata Letak Layar Utama
 
+### A. Tab Setoran (`SetoranFragment`)
 ```
-┌───────────────────────────┐
-│ Buat Akun                 │
-│ Mulai catat hafalanmu     │
-│ [ Nama lengkap          ] │
-│ [ Email                 ] │
-│ [ Password           👁 ] │
-│ [ Konfirmasi password 👁 ] │
-│ [         DAFTAR        ] │
-│  Sudah punya akun? Masuk  │
-└───────────────────────────┘
-```
-
-## 3. Daftar Setoran (tab Setoran)
-
-```
-┌───────────────────────────┐
-│ Setoran                   │
-│ [🔍 Cari surah...       ] │
-│ (Semua)(Juz 30)(Lancar)…  │
-│ ┌───────────────────────┐ │
-│ │ An-Naba' 1–20         │ │
-│ │ Juz 30 · 10 Nov 2026  │ │
-│ │ ● Lancar              │ │
-│ └───────────────────────┘ │
-│ ┌───────────────────────┐ │
-│ │ An-Nazi'at 1–15       │ │
-│ │ Juz 30 · 12 Nov 2026  │ │
-│ │ ● Kurang lancar       │ │
-│ └───────────────────────┘ │
-│                     [ + ] │
-├───────────────────────────┤
-│ 📖Setoran ⏰Murajaah 👤Profil│
-└───────────────────────────┘
-Empty state: ikon + "Belum ada setoran"
++-----------------------------------+
+| Setoran                           |  <-- MaterialToolbar
++-----------------------------------+
+| [🔍 Cari surah, juz, atau catatan]|  <-- SearchView
+| [Semua] [Lancar] [Kurang] [Ulang] |  <-- ChipGroup (Filter)
++-----------------------------------+
+| +-------------------------------+ |
+| | An-Naba' : 1–20      [Lancar] | |  <-- MaterialCardView
+| | Juz 30 · 17 Nov 2026          | |
+| | 🕒 Murajaah berikutnya: 24 Nov| |
+| +-------------------------------+ |
+| +-------------------------------+ |
+| | Al-Mulk : 1–15 [Kurang lancar]| |
+| | Juz 29 · 18 Nov 2026          | |
+| | 🕒 Murajaah berikutnya: 21 Nov| |
+| +-------------------------------+ |
+|                              (+)  |  <-- FAB Tambah
++-----------------------------------+
+|  [Setoran]  [Murajaah]  [Profil]  |  <-- BottomNavigationView
++-----------------------------------+
 ```
 
-## 4. Form Tambah / Edit Setoran
-
+### B. Tab Murajaah (`MurajaahFragment`)
 ```
-┌───────────────────────────┐
-│ ← Tambah Setoran          │
-│ [ Surah            ▼ ]    │
-│ [ Ayat awal ] [ Ayat akhir]│
-│ [ Juz              ▼ ]    │
-│ [ Tanggal setoran  📅 ]   │
-│ Status kelancaran:        │
-│ (●Lancar)(○Kurang)(○Ulang)│
-│ [ Catatan               ] │
-│ [         SIMPAN        ] │
-└───────────────────────────┘
-```
-
-## 5. Detail Setoran
-
-```
-┌───────────────────────────┐
-│ ← Detail Setoran   ✏️  🗑  │
-│ An-Naba' : 1–20           │
-│ Juz 30                    │
-│ Disetor: 10 Nov 2026      │
-│ Status : Lancar           │
-│ Murajaah berikutnya:      │
-│ 17 Nov 2026               │
-│ Catatan: ...              │
-└───────────────────────────┘
-Hapus → dialog konfirmasi
++-----------------------------------+
+| Murajaah                          |
++-----------------------------------+
+| Terlambat (1)                     |  <-- Header kategori merah
+| +-------------------------------+ |
+| | Al-Mulk : 1–15 [Kurang lancar]| |
+| | Juz 29                        | |
+| | Terlambat 2 hari    [✓ Selesai| |
+| +-------------------------------+ |
+| Hari ini (1)                      |  <-- Header kategori hijau
+| +-------------------------------+ |
+| | An-Naba' : 1–20      [Lancar] | |
+| | Juz 30                        | |
+| | Hari ini            [✓ Selesai| |
+| +-------------------------------+ |
++-----------------------------------+
+|  [Setoran]  [Murajaah]  [Profil]  |
++-----------------------------------+
 ```
 
-## 6. Jadwal Murajaah (tab Murajaah)
-
+### C. Tab Profil (`ProfilFragment`)
 ```
-┌───────────────────────────┐
-│ Murajaah                  │
-│ Hari ini                  │
-│ ┌───────────────────────┐ │
-│ │ An-Nazi'at 1–15  ⏰    │ │
-│ └───────────────────────┘ │
-│ Akan datang               │
-│ ┌───────────────────────┐ │
-│ │ An-Naba' 1–20         │ │
-│ │ 17 Nov 2026           │ │
-│ └───────────────────────┘ │
-└───────────────────────────┘
-```
-
-## 7. Profil (tab Profil)
-
-```
-┌───────────────────────────┐
-│ Profil                    │
-│ ┌───────────────────────┐ │
-│ │ 👤 Nama Pengguna      │ │
-│ │    email@contoh.com   │ │
-│ └───────────────────────┘ │
-│ [        KELUAR         ] │
-└───────────────────────────┘
-Keluar → dialog konfirmasi
++-----------------------------------+
+| Profil                            |
++-----------------------------------+
+| +-------------------------------+ |
+| | (👤) Abdul Muzakky            | |  <-- Kartu Akun
+| |      zakky@email.com          | |
+| +-------------------------------+ |
+| +-------------------------------+ |
+| | Ringkasan Hafalan             | |  <-- Kartu Statistik (Minggu 4)
+| |   12 Setoran   |   245 Ayat   | |
+| |    8 Lancar    |  2 Murajaah  | |
+| +-------------------------------+ |
+| +-------------------------------+ |
+| | 🔔 Pengingat murajaah   [ON]  | |  <-- Kartu Pengingat
+| |    Jam pengingat        05.30 | |
+| |    [Kirim notifikasi uji]     | |
+| +-------------------------------+ |
+| [            Keluar             ] |
+|          HafalanKu v1.0.0         |
++-----------------------------------+
+|  [Setoran]  [Murajaah]  [Profil]  |
++-----------------------------------+
 ```

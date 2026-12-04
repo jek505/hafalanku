@@ -2,38 +2,50 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Profil: hanya pemilik akun yang boleh baca/tulis
-    match /users/{userId} {
-      allow read, write: if request.auth != null
-                         && request.auth.uid == userId;
+    function sudahLogin() {
+      return request.auth != null;
     }
 
-    // Setoran: tiap pengguna hanya bisa mengelola setorannya sendiri
+    function adalahAdmin() {
+      return sudahLogin() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    match /users/{userId} {
+      // Pengguna dapat membaca profilnya sendiri; Admin dapat membaca semua profil santri
+      allow read: if sudahLogin() && (request.auth.uid == userId || adalahAdmin());
+
+      // Pendaftaran akun baru wajib memiliki role "santri"
+      allow create: if sudahLogin()
+        && request.auth.uid == userId
+        && request.resource.data.role == "santri";
+
+      // Pengguna tidak boleh menaikkan perannya sendiri menjadi admin
+      allow update: if sudahLogin()
+        && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role;
+    }
+
     match /setoran/{setoranId} {
+      // Santri hanya membaca miliknya sendiri; Admin dapat membaca seluruh setoran santri
+      allow read: if sudahLogin() && (resource.data.userId == request.auth.uid || adalahAdmin());
 
-      // Validasi data di sisi server (lapisan kedua setelah validasi form)
-      function dataValid() {
-        let d = request.resource.data;
-        return d.userId == request.auth.uid
-          && d.surah is string && d.surah.size() > 0
-          && d.nomorSurah is int && d.nomorSurah >= 1 && d.nomorSurah <= 114
-          && d.ayatAwal is int && d.ayatAwal >= 1
-          && d.ayatAkhir is int && d.ayatAkhir >= d.ayatAwal
-          && d.juz is int && d.juz >= 1 && d.juz <= 30
-          && d.status in ['LANCAR', 'KURANG_LANCAR', 'ULANG'];
-      }
+      // Tambah, ubah, dan hapus setoran dilakukan oleh santri pemilik data
+      allow create: if sudahLogin()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.nomorSurah >= 1
+        && request.resource.data.nomorSurah <= 114
+        && request.resource.data.ayatAwal >= 1
+        && request.resource.data.ayatAkhir >= request.resource.data.ayatAwal
+        && request.resource.data.juz >= 1
+        && request.resource.data.juz <= 30
+        && request.resource.data.status in ["LANCAR", "KURANG_LANCAR", "ULANG"];
 
-      // read: "resource == null" mengizinkan membaca dokumen yang sudah dihapus
-      // (dibutuhkan halaman detail yang memantau data secara real-time)
-      allow read: if request.auth != null
-                  && (resource == null || resource.data.userId == request.auth.uid);
-      allow delete: if request.auth != null
-                    && resource.data.userId == request.auth.uid;
-      allow create: if request.auth != null && dataValid();
-      // Update hanya oleh pemilik, dan pemilik data tidak boleh diganti
-      allow update: if request.auth != null
-                    && resource.data.userId == request.auth.uid
-                    && dataValid();
+      allow update: if sudahLogin()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+
+      allow delete: if sudahLogin() && resource.data.userId == request.auth.uid;
     }
   }
 }

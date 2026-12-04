@@ -1,19 +1,80 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.HafalanKu" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/hijau_utama</item>
-        <item name="colorOnPrimary">@color/putih</item>
-        <item name="colorPrimaryContainer">@color/hijau_container</item>
-        <item name="colorOnPrimaryContainer">@color/hijau_on_container</item>
-        <item name="colorSecondary">@color/emas</item>
-        <item name="colorOnSecondary">@color/emas_on</item>
-        <item name="android:colorBackground">@color/background_terang</item>
-        <item name="colorSurface">@color/surface_terang</item>
-        <item name="colorOnSurface">@color/teks_terang</item>
-        <item name="colorOnSurfaceVariant">@color/teks_sekunder_terang</item>
-        <item name="colorError">@color/merah_error</item>
-        <item name="android:statusBarColor" tools:targetApi="l">@color/background_terang</item>
-        <item name="android:windowLightStatusBar">true</item>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema Global HafalanKu: Material Design 3 Emerald & Gold -->
+    <style name="Theme.HafalanKu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/emerald_primary</item>
+        <item name="colorOnPrimary">@color/emerald_on_primary</item>
+        <item name="colorPrimaryContainer">@color/emerald_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/emerald_on_primary_container</item>
+
+        <item name="colorSecondary">@color/gold_secondary</item>
+        <item name="colorOnSecondary">@color/gold_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/gold_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/gold_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/surface_bg</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline_soft</item>
+
+        <item name="android:statusBarColor">@color/emerald_primary_dark</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+
+        <!-- Komponen Material 3 Global agar seluruh layar seragam & rapi -->
+        <item name="materialButtonStyle">@style/Widget.HafalanKu.Button</item>
+        <item name="textInputStyle">@style/Widget.HafalanKu.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.HafalanKu.CardView</item>
+        <item name="bottomNavigationStyle">@style/Widget.HafalanKu.BottomNav</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.HafalanKu.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.HafalanKu.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.HafalanKu.Large</item>
     </style>
 
-    <style name="Theme.HafalanKu" parent="Base.Theme.HafalanKu" />
+    <style name="ShapeAppearance.HafalanKu.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.HafalanKu.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.HafalanKu.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="Widget.HafalanKu.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.HafalanKu.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxBackgroundColor">@color/surface_card</item>
+    </style>
+
+    <style name="Widget.HafalanKu.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="cardBackgroundColor">@color/surface_card</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/outline_soft</item>
+    </style>
+
+    <style name="Widget.HafalanKu.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface_card</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.HafalanKu.BottomNav.Indicator</item>
+    </style>
+
+    <style name="Widget.HafalanKu.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/emerald_primary_container</item>
+    </style>
 </resources>

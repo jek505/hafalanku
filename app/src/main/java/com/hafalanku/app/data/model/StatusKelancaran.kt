@@ -17,9 +17,9 @@ enum class StatusKelancaran(
     @ColorRes val warnaLatar: Int,
     val intervalHari: Int
 ) {
-    LANCAR(R.string.status_lancar, R.color.status_lancar, R.color.status_lancar_latar, 7),
-    KURANG_LANCAR(R.string.status_kurang_lancar, R.color.status_kurang, R.color.status_kurang_latar, 3),
-    ULANG(R.string.status_ulang, R.color.status_ulang, R.color.status_ulang_latar, 1);
+    LANCAR(R.string.status_lancar, R.color.teks_hari_ini, R.color.bg_hari_ini, 7),
+    KURANG_LANCAR(R.string.status_kurang_lancar, R.color.teks_kurang_lancar, R.color.bg_kurang_lancar, 3),
+    ULANG(R.string.status_ulang, R.color.teks_terlambat, R.color.bg_terlambat, 1);
 
     /** Jadwal pertama setelah setoran = tanggal setoran + intervalHari */
     fun hitungJadwalMurajaah(tanggalSetoran: Date): Date =

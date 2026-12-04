@@ -63,7 +63,7 @@ object NotifikasiHelper {
 
         val notifikasi = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notifikasi)
-            .setColor(ContextCompat.getColor(context, R.color.hijau_utama))
+            .setColor(ContextCompat.getColor(context, R.color.emerald_primary))
             .setContentTitle(judul)
             .setContentText(isi)
             .setStyle(NotificationCompat.BigTextStyle().bigText(rincian))

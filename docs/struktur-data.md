@@ -1,51 +1,68 @@
-# Struktur Data Firestore
+# Struktur Data Cloud Firestore — HafalanKu
 
-## Koleksi `users`
+Aplikasi **HafalanKu** menggunakan **Cloud Firestore** sebagai basis data utama dengan dukungan *offline persistence* bawaan.
 
-ID dokumen = `uid` dari Firebase Authentication.
+## 1. Koleksi `users`
 
-| Field | Tipe | Keterangan |
-|---|---|---|
-| uid | string | ID pengguna |
-| nama | string | Nama lengkap |
-| email | string | Email login |
-| createdAt | timestamp | Waktu registrasi |
-
-## Koleksi `setoran` (entitas utama, mulai Minggu 2)
-
-ID dokumen dibuat otomatis oleh Firestore.
+Menyimpan profil dasar akun yang terdaftar melalui Firebase Authentication.
+- **Document ID:** `uid` pengguna dari Firebase Auth.
 
 | Field | Tipe | Keterangan |
 |---|---|---|
-| userId | string | Pemilik data (relasi ke `users`) |
-| surah | string | Nama surah, contoh "An-Naba'" |
-| nomorSurah | number | 1–114 |
-| ayatAwal | number | Ayat pertama yang disetor |
-| ayatAkhir | number | Ayat terakhir (≥ ayatAwal) |
-| juz | number | 1–30 |
-| tanggalSetoran | timestamp | Tanggal setoran |
-| status | string | `LANCAR`, `KURANG_LANCAR`, `ULANG` |
-| catatan | string | Opsional |
-| jadwalMurajaah | timestamp | Murajaah berikutnya (dihitung otomatis) |
-| createdAt | timestamp | Waktu data dibuat |
+| `uid` | `String` | ID unik pengguna (sama dengan Document ID) |
+| `nama` | `String` | Nama lengkap pengguna (minimal 3 karakter) |
+| `email` | `String` | Alamat email akun |
+| `createdAt` | `Timestamp` | Waktu pembuatan akun (`FieldValue.serverTimestamp()`) |
 
-Entitas `setoran` memiliki lebih dari 4 atribut selain ID,
-sesuai ketentuan 3.2.
+## 2. Koleksi `setoran`
 
-## Aturan Penjadwalan Murajaah
+Menyimpan seluruh catatan setoran hafalan dan jadwal murajaah milik pengguna.
+- **Document ID:** Auto-generated ID oleh Firestore.
 
-| Status | Murajaah berikutnya |
-|---|---|
-| ULANG | 1 hari setelah setoran |
-| KURANG_LANCAR | 3 hari setelah setoran |
-| LANCAR | 7 hari setelah setoran |
+| Field | Tipe | Wajib | Keterangan |
+|---|---|---|---|
+| `userId` | `String` | Ya | UID pemilik data (`request.auth.uid`) |
+| `nomorSurah` | `Int` | Ya | Nomor surah 1–114 |
+| `surah` | `String` | Ya | Nama surah (contoh: `"An-Naba'"`) |
+| `ayatAwal` | `Int` | Ya | Nomor ayat awal (≥ 1) |
+| `ayatAkhir` | `Int` | Ya | Nomor ayat akhir (≥ `ayatAwal`, ≤ jumlah ayat surah) |
+| `juz` | `Int` | Ya | Nomor juz 1–30 |
+| `tanggalSetoran` | `Timestamp` | Ya | Tanggal setoran (jam 00:00 waktu lokal) |
+| `status` | `String` | Ya | Salah satu dari: `"LANCAR"`, `"KURANG_LANCAR"`, `"ULANG"` |
+| `catatan` | `String` | Tidak | Catatan tambahan (maksimal 200 karakter) |
+| `jadwalMurajaah` | `Timestamp` | Ya | Tanggal jadwal murajaah berikutnya |
+| `jumlahMurajaah` | `Int` | Ya | Berapa kali hafalan ini sudah dimurajaah (default `0`) |
+| `terakhirMurajaah` | `Timestamp?` | Tidak | Waktu terakhir ditandai selesai murajaah (`null` jika belum pernah) |
+| `createdAt` | `Timestamp` | Ya | Waktu pencatatan pertama (`@ServerTimestamp`) |
 
-## Relasi
-
+### Contoh Dokumen JSON
+```json
+{
+  "userId": "a1b2c3d4e5",
+  "nomorSurah": 78,
+  "surah": "An-Naba'",
+  "ayatAwal": 1,
+  "ayatAkhir": 20,
+  "juz": 30,
+  "tanggalSetoran": "2026-11-17T00:00:00+07:00",
+  "status": "LANCAR",
+  "catatan": "Lancar, perhatikan mad di ayat 14",
+  "jadwalMurajaah": "2026-11-24T00:00:00+07:00",
+  "jumlahMurajaah": 1,
+  "terakhirMurajaah": "2026-11-24T06:15:00+07:00",
+  "createdAt": "2026-11-17T05:45:00+07:00"
+}
 ```
-users (1) ────< (banyak) setoran
-   uid  ───────────────  userId
-```
 
-Keamanan: aturan di `firestore.rules` memastikan setiap pengguna
-hanya bisa membaca dan mengubah datanya sendiri.
+## 3. Aturan Keamanan (`firestore.rules`)
+
+1. Setiap pengguna hanya dapat membaca dan mengubah dokumen pada `users/{userId}` miliknya sendiri.
+2. Pada koleksi `setoran/{setoranId}`, operasi `read`, `create`, `update`, dan `delete` dibatasi hanya untuk pengguna yang sudah login dan memiliki `userId == request.auth.uid`.
+3. Validasi sisi server memeriksa `nomorSurah` (1–114), `ayatAwal` (≥ 1), `ayatAkhir` (≥ `ayatAwal`), `juz` (1–30), serta nilai `status` yang sah.
+
+## 4. Penyimpanan Lokal (`SharedPreferences`)
+
+Untuk pengaturan pengingat harian, aplikasi menyimpan data ringan di perangkat melalui `PengaturanPengingat` (`pengaturan_pengingat`):
+- `aktif` (`Boolean`, default `false`)
+- `jam` (`Int`, default `5`)
+- `menit` (`Int`, default `30`)
