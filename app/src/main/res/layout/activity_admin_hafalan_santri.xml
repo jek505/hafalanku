@@ -1,214 +1,199 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
+    android:background="?android:attr/colorBackground"
     android:orientation="vertical">
 
-    <!-- Header Santri -->
+    <!-- Header Detail Hafalan Santri -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_header_islami"
         android:orientation="vertical"
-        android:paddingBottom="20dp">
+        android:paddingBottom="16dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbarDetailSantri"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_panah_kembali"
-            app:title="@string/admin_judul_cek_hafalan"
-            app:titleTextColor="#FFFFFF" />
+            app:navigationIconTint="@android:color/white"
+            app:titleTextColor="@android:color/white" />
 
+        <TextView
+            android:id="@+id/tvEmailDetailSantri"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:textColor="#E6FFFFFF"
+            android:textSize="13sp" />
+
+        <!-- 4 Kotak Statistik -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="20dp">
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvNamaSantriHeader"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                tools:text="Abdul Muzakky" />
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_stat_box"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
 
-            <TextView
-                android:id="@+id/tvEmailSantriHeader"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvStatSetoranAdmin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Setoran Sah"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="#CCFFFFFF"
-                android:textSize="13sp"
-                tools:text="santri@hafalanku.com" />
+                android:layout_marginHorizontal="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_stat_box"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/tvStatAyatAdmin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total Ayat"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_stat_box"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/tvStatLancarAdmin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#0F5132"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lancar"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_stat_box"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/tvStatMenungguAdmin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#D97706"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Menunggu"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- 4 Kartu Ringkasan Statistik Santri (100% dari strings.xml) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="14dp"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_stat_box"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/tvAdminTotalSetoran"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/angka_nol"
-                android:textColor="@color/emerald_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/menu_setoran"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_stat_box"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/tvAdminTotalAyat"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/angka_nol"
-                android:textColor="@color/emerald_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/admin_label_ayat"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_stat_box"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/tvAdminLancar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/angka_nol"
-                android:textColor="@color/teks_hari_ini"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/status_lancar"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_stat_box"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="10dp">
-
-            <TextView
-                android:id="@+id/tvAdminPerluMurajaah"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/angka_nol"
-                android:textColor="@color/teks_terlambat"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/menu_murajaah"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Filter status kelancaran -->
+    <!-- Filter Status Verifikasi Setoran -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
         android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
         android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupAdminFilter"
+            android:id="@+id/chipGroupFilterSetoranAdmin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:checkedChip="@id/chipSetoranSemua"
             app:selectionRequired="true"
+            app:singleLine="true"
             app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipAdminSemua"
+                android:id="@+id/chipSetoranSemua"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/filter_semua" />
+                android:text="Semua" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipAdminLancar"
+                android:id="@+id/chipSetoranMenunggu"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/status_lancar" />
+                android:text="Menunggu" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipAdminKurang"
+                android:id="@+id/chipSetoranDisetujui"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/status_kurang_lancar" />
+                android:text="Disetujui" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/chipAdminUlang"
+                android:id="@+id/chipSetoranDitolak"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/status_ulang" />
+                android:text="Ditolak" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -225,16 +210,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:padding="28dp"
-        android:text="@string/admin_hafalan_kosong"
-        android:textColor="@color/text_secondary"
+        android:padding="24dp"
+        android:text="Belum ada setoran hafalan untuk penyaring ini."
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSetoranSantri"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"

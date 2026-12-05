@@ -226,7 +226,10 @@ class FormSetoranActivity : AppCompatActivity() {
 
         // Semua valid: susun data dan simpan
         val tanggal = TanggalUtil.utcKeLokal(viewModel.tanggalDipilihUtc)
-        val dasar = viewModel.setoranAsal ?: Setoran()
+        val dasar = viewModel.setoranAsal ?: Setoran(
+            statusVerifikasi = Setoran.VERIFIKASI_MENUNGGU,
+            catatanAdmin = ""
+        )
         val setoran = dasar.copy(
             nomorSurah = surah.nomor,
             surah = surah.nama,

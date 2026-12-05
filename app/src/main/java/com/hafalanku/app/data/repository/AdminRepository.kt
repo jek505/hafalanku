@@ -1,41 +1,47 @@
 package com.hafalanku.app.data.repository
 
+import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.hafalanku.app.data.model.Setoran
+import com.hafalanku.app.data.model.StatusKelancaran
 import com.hafalanku.app.data.model.User
+import com.hafalanku.app.utils.JadwalUtil
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
+import java.util.Date
 
-/**
- * State mandiri untuk layar Admin (Loading, Success, Error).
- */
 sealed class AdminState<out T> {
     object Loading : AdminState<Nothing>()
     data class Success<T>(val data: T) : AdminState<T>()
-    data class Error(val pesan: String) : AdminState<Nothing>()
+    data class Error(val message: String) : AdminState<Nothing>()
 }
 
-/**
- * Repository khusus peran Admin (Pembimbing/Ustadz) untuk mengecek daftar santri
- * dan memantau seluruh catatan setoran hafalan santri secara real-time.
- */
 class AdminRepository {
 
     private val firestore = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
 
-    /** Mengambil role akun yang sedang login (default "santri") */
-    suspend fun ambilRolePengguna(uid: String): String {
+    /** Mengambil profil lengkap pengguna (role + statusAkun) */
+    suspend fun ambilProfilPengguna(uid: String): User? {
+        if (uid.isBlank()) return null
         return try {
             val doc = firestore.collection("users").document(uid).get().await()
-            doc.getString("role") ?: User.ROLE_SANTRI
+            if (!doc.exists()) return null
+            doc.toObject(User::class.java)?.copy(uid = doc.id)
         } catch (e: Exception) {
-            User.ROLE_SANTRI
+            null
         }
     }
 
-    /** Memantau seluruh akun berstatus santri secara real-time (toleran terhadap dokumen lama tanpa field role) */
+    /** Dipertahankan agar kode lama yang memanggil ambilRolePengguna tetap berjalan */
+    suspend fun ambilRolePengguna(uid: String): String {
+        return ambilProfilPengguna(uid)?.role ?: User.ROLE_SANTRI
+    }
+
+    /** Memantau semua akun non-admin (termasuk akun lama tanpa kolom role) */
     fun pantauDaftarSantri(): Flow<AdminState<List<User>>> = callbackFlow {
         trySend(AdminState.Loading)
         val listener = firestore.collection("users")
@@ -47,14 +53,37 @@ class AdminRepository {
                 val daftar = snapshot?.documents?.mapNotNull { doc ->
                     doc.toObject(User::class.java)?.copy(uid = doc.id)
                 }?.filter { !it.isAdmin }
-                    ?.sortedBy { it.nama.lowercase() }
+                    ?.sortedWith(
+                        compareBy<User> {
+                            when {
+                                it.isMenunggu -> 0
+                                it.isDisetujui -> 1
+                                else -> 2
+                            }
+                        }.thenBy { it.nama.lowercase() }
+                    )
                     .orEmpty()
                 trySend(AdminState.Success(daftar))
             }
         awaitClose { listener.remove() }
     }
 
-    /** Memantau seluruh setoran hafalan milik satu santri secara real-time */
+    /** Memantau jumlah setoran yang menunggu persetujuan per santri */
+    fun pantauJumlahSetoranMenunggu(): Flow<Map<String, Int>> = callbackFlow {
+        val listener = firestore.collection("setoran")
+            .whereEqualTo("statusVerifikasi", Setoran.VERIFIKASI_MENUNGGU)
+            .addSnapshotListener { snapshot, _ ->
+                val hitungPerUser = snapshot?.documents
+                    ?.mapNotNull { it.getString("userId") }
+                    ?.groupingBy { it }
+                    ?.eachCount()
+                    .orEmpty()
+                trySend(hitungPerUser)
+            }
+        awaitClose { listener.remove() }
+    }
+
+    /** Memantau seluruh setoran milik satu santri */
     fun pantauSetoranSantri(userId: String): Flow<AdminState<List<Setoran>>> = callbackFlow {
         trySend(AdminState.Loading)
         val listener = firestore.collection("setoran")
@@ -66,9 +95,99 @@ class AdminRepository {
                 }
                 val daftar = snapshot?.documents?.mapNotNull { doc ->
                     doc.toObject(Setoran::class.java)?.copy(id = doc.id)
-                }?.sortedByDescending { it.tanggalSetoran?.toDate()?.time ?: 0L }.orEmpty()
+                }?.sortedWith(
+                    compareBy<Setoran> {
+                        when {
+                            it.isMenungguVerifikasi -> 0
+                            it.isTerverifikasi -> 1
+                            else -> 2
+                        }
+                    }.thenByDescending { it.tanggalSetoran?.toDate()?.time ?: 0L }
+                ).orEmpty()
                 trySend(AdminState.Success(daftar))
             }
         awaitClose { listener.remove() }
+    }
+
+    /** 1. Menyetujui atau menolak akun santri (anti-spam) */
+    suspend fun ubahStatusAkunSantri(uid: String, statusBaru: String): Result<Unit> {
+        return try {
+            firestore.collection("users").document(uid)
+                .update("statusAkun", statusBaru)
+                .await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /** Menghapus dokumen akun spam di Firestore */
+    suspend fun hapusAkunSpam(uid: String): Result<Unit> {
+        return try {
+            firestore.collection("users").document(uid).delete().await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /** 2. Mengirim tautan atur ulang kata sandi ke email santri lewat Firebase Auth */
+    suspend fun kirimEmailResetPassword(email: String): Result<Unit> {
+        if (email.isBlank()) return Result.failure(IllegalArgumentException("Email santri kosong."))
+        return try {
+            auth.sendPasswordResetEmail(email.trim()).await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /** 3. Menyetujui setoran hafalan santri sekaligus menetapkan status kelancaran & jadwal murajaah */
+    suspend fun setujuiSetoran(
+        setoran: Setoran,
+        statusFinal: StatusKelancaran,
+        catatanPembimbing: String
+    ): Result<Unit> {
+        return try {
+            val jadwalBaru = JadwalUtil.hitungJadwalAwal(Date(), statusFinal)
+            val updateData = mapOf(
+                "statusVerifikasi" to Setoran.VERIFIKASI_DISETUJUI,
+                "status" to statusFinal.name,
+                "catatanAdmin" to catatanPembimbing.trim(),
+                "jadwalMurajaah" to Timestamp(jadwalBaru)
+            )
+            firestore.collection("setoran").document(setoran.id)
+                .update(updateData)
+                .await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /** Menolak setoran palsu / belum sesuai */
+    suspend fun tolakSetoran(setoranId: String, alasan: String): Result<Unit> {
+        return try {
+            val updateData = mapOf(
+                "statusVerifikasi" to Setoran.VERIFIKASI_DITOLAK,
+                "catatanAdmin" to alasan.trim().ifBlank { "Setoran belum sesuai / tidak valid." }
+            )
+            firestore.collection("setoran").document(setoranId)
+                .update(updateData)
+                .await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /** Menghapus setoran palsu/spam secara permanen */
+    suspend fun hapusSetoranPalsu(setoranId: String): Result<Unit> {
+        return try {
+            firestore.collection("setoran").document(setoranId).delete().await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 }

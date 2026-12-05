@@ -23,6 +23,8 @@ data class Setoran(
     var juz: Int = 0,
     var tanggalSetoran: Timestamp? = null,
     var status: String = StatusKelancaran.LANCAR.name,
+    var statusVerifikasi: String = VERIFIKASI_DISETUJUI,
+    var catatanAdmin: String = "",
     var catatan: String = "",
     var jadwalMurajaah: Timestamp? = null,
     // Minggu 3: riwayat murajaah
@@ -41,7 +43,22 @@ data class Setoran(
     val rentangAyat: String
         get() = if (ayatAwal == ayatAkhir) "$ayatAwal" else "$ayatAwal–$ayatAkhir"
 
+    @get:Exclude
+    val isTerverifikasi: Boolean
+        get() = statusVerifikasi.equals(VERIFIKASI_DISETUJUI, ignoreCase = true) || statusVerifikasi.isBlank()
+
+    @get:Exclude
+    val isMenungguVerifikasi: Boolean
+        get() = statusVerifikasi.equals(VERIFIKASI_MENUNGGU, ignoreCase = true)
+
+    @get:Exclude
+    val isDitolakAdmin: Boolean
+        get() = statusVerifikasi.equals(VERIFIKASI_DITOLAK, ignoreCase = true)
+
     companion object {
         const val FIELD_USER_ID = "userId"
+        const val VERIFIKASI_MENUNGGU = "MENUNGGU"
+        const val VERIFIKASI_DISETUJUI = "DISETUJUI"
+        const val VERIFIKASI_DITOLAK = "DITOLAK"
     }
 }

@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Widget.HafalanKu.CardView"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.CardView.Outlined"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp">
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="14dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -19,59 +20,101 @@
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tvSurahAyat"
+                android:id="@+id/tvSurahAdmin"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
-                tools:text="An-Naba' : 1–20" />
+                android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvBadgeStatus"
+                android:id="@+id/tvBadgeStatusAdmin"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_chip_status"
                 android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                tools:text="Lancar" />
+                android:paddingVertical="3dp"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tvJuzTanggal"
+            android:id="@+id/tvDetailAyatAdmin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/text_secondary"
-            tools:text="Juz 30 · 4 Des 2026" />
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
 
         <TextView
-            android:id="@+id/tvMurajaahAdmin"
+            android:id="@+id/tvTanggalAdmin"
             android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <TextView
+            android:id="@+id/tvCatatanSantriAdmin"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/emerald_primary"
-            android:textStyle="bold"
-            tools:text="Murajaah: 11 Des 2026 · 2x" />
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvBadgeVerifikasi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_chip_status"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:textSize="11sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvCatatanAdmin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_stat_box"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="8dp"
+            android:layout_marginTop="4dp"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/text_secondary"
             android:textStyle="italic"
-            android:visibility="gone"
-            tools:text="&quot;Tajwid sudah baik&quot;"
-            tools:visibility="visible" />
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutAksiVerifikasiSetoran"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="end"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHapusSetoranPalsu"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Hapus"
+                android:textColor="?attr/colorError"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTolakSetoran"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:text="Tolak"
+                android:textColor="?attr/colorError"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSetujuiSetoran"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Setujui"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

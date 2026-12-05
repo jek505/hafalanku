@@ -21,7 +21,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setSupportActionBar(binding.toolbar)
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             val fragment: Fragment = when (item.itemId) {
@@ -30,7 +29,6 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_profil -> ProfilFragment()
                 else -> return@setOnItemSelectedListener false
             }
-            supportActionBar?.title = item.title
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, fragment)
                 .commit()
@@ -43,9 +41,6 @@ class MainActivity : AppCompatActivity() {
             // Dibuka dari notifikasi pengingat -> langsung ke tab Murajaah
             val dariNotifikasi = intent.getStringExtra(EXTRA_BUKA_TAB) == TAB_MURAJAAH
             binding.bottomNav.selectedItemId = if (dariNotifikasi) R.id.nav_murajaah else R.id.nav_setoran
-        } else {
-            supportActionBar?.title = binding.bottomNav.menu
-                .findItem(binding.bottomNav.selectedItemId)?.title
         }
     }
 

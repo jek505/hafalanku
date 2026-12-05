@@ -28,7 +28,7 @@ class ProfilViewModel : ViewModel() {
     val statistik: LiveData<StatistikHafalan> = repository.pantauSetoran()
         .map { hasil ->
             when (hasil) {
-                is Resource.Success -> hitungStatistik(hasil.data)
+                is Resource.Success -> hitungStatistik(hasil.data.filter { it.isTerverifikasi })
                 else -> StatistikHafalan()
             }
         }

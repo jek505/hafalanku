@@ -6,33 +6,51 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function dataPengguna() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
     function adalahAdmin() {
-      return sudahLogin() &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+      return sudahLogin() && dataPengguna().role == "admin";
+    }
+
+    function adalahSantriAktif() {
+      return sudahLogin() && (
+        !("statusAkun" in dataPengguna()) ||
+        dataPengguna().statusAkun == "DISETUJUI"
+      );
     }
 
     match /users/{userId} {
-      // Pengguna dapat membaca profilnya sendiri; Admin dapat membaca semua profil santri
+      // Pengguna bisa baca profil sendiri, Admin bisa baca semua profil
       allow read: if sudahLogin() && (request.auth.uid == userId || adalahAdmin());
 
-      // Pendaftaran akun baru wajib memiliki role "santri"
+      // Saat registrasi baru: role wajib "santri" dan statusAkun wajib "MENUNGGU"
       allow create: if sudahLogin()
         && request.auth.uid == userId
-        && request.resource.data.role == "santri";
+        && request.resource.data.role == "santri"
+        && request.resource.data.statusAkun == "MENUNGGU";
 
-      // Pengguna tidak boleh menaikkan perannya sendiri menjadi admin
-      allow update: if sudahLogin()
+      // Santri tidak boleh ubah role & statusAkun sendiri; Admin boleh setujui/tolak akun
+      allow update: if adalahAdmin() || (
+        sudahLogin()
         && request.auth.uid == userId
-        && request.resource.data.role == resource.data.role;
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.statusAkun == resource.data.statusAkun
+      );
+
+      // Admin boleh hapus akun spam
+      allow delete: if adalahAdmin();
     }
 
     match /setoran/{setoranId} {
-      // Santri hanya membaca miliknya sendiri; Admin dapat membaca seluruh setoran santri
+      // Santri hanya baca milik sendiri, Admin bisa baca semua setoran santri
       allow read: if sudahLogin() && (resource.data.userId == request.auth.uid || adalahAdmin());
 
-      // Tambah, ubah, dan hapus setoran dilakukan oleh santri pemilik data
-      allow create: if sudahLogin()
+      // Hanya santri yang sudah disetujui yang bisa menyetor, dan wajib berstatus MENUNGGU
+      allow create: if adalahSantriAktif()
         && request.resource.data.userId == request.auth.uid
+        && request.resource.data.statusVerifikasi == "MENUNGGU"
         && request.resource.data.nomorSurah >= 1
         && request.resource.data.nomorSurah <= 114
         && request.resource.data.ayatAwal >= 1
@@ -41,11 +59,30 @@ service cloud.firestore {
         && request.resource.data.juz <= 30
         && request.resource.data.status in ["LANCAR", "KURANG_LANCAR", "ULANG"];
 
-      allow update: if sudahLogin()
+      // Admin boleh menyetujui/menolak & menilai setoran;
+      // Santri hanya boleh edit setoran yg belum disetujui (tetap MENUNGGU),
+      // atau update murajaah pada setoran yg sudah DISETUJUI tanpa mengubah surah/ayat/statusVerifikasi
+      allow update: if adalahAdmin() || (
+        adalahSantriAktif()
         && resource.data.userId == request.auth.uid
-        && request.resource.data.userId == request.auth.uid;
+        && request.resource.data.userId == request.auth.uid
+        && (
+          (
+            resource.data.statusVerifikasi != "DISETUJUI"
+            && request.resource.data.statusVerifikasi == "MENUNGGU"
+          ) || (
+            resource.data.statusVerifikasi == "DISETUJUI"
+            && request.resource.data.statusVerifikasi == "DISETUJUI"
+            && request.resource.data.nomorSurah == resource.data.nomorSurah
+            && request.resource.data.ayatAwal == resource.data.ayatAwal
+            && request.resource.data.ayatAkhir == resource.data.ayatAkhir
+            && request.resource.data.juz == resource.data.juz
+          )
+        )
+      );
 
-      allow delete: if sudahLogin() && resource.data.userId == request.auth.uid;
+      // Admin boleh hapus setoran palsu; santri boleh hapus setoran miliknya
+      allow delete: if adalahAdmin() || (adalahSantriAktif() && resource.data.userId == request.auth.uid);
     }
   }
 }

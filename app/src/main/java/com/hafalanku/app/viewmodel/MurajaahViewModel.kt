@@ -36,7 +36,7 @@ class MurajaahViewModel : ViewModel() {
                 is Resource.Loading -> MurajaahUiState.Loading
                 is Resource.Error -> MurajaahUiState.Error(hasil.messageRes)
                 is Resource.Success -> {
-                    val item = kelompokkan(hasil.data)
+                    val item = kelompokkan(hasil.data.filter { it.isTerverifikasi })
                     if (item.isEmpty()) MurajaahUiState.Kosong else MurajaahUiState.Data(item)
                 }
             }
