@@ -19,9 +19,13 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Pendaftaran mandiri ditutup agar akun hanya dibuat oleh Admin/Pembimbing
-        finish()
-        return
+        binding = ActivityRegisterBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.btnRegister.setOnClickListener { attemptRegister() }
+        binding.tvToLogin.setOnClickListener { finish() } // kembali ke login
+
+        observeRegister()
     }
 
     private fun attemptRegister() {
