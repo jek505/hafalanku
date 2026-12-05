@@ -148,6 +148,34 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Tombol Kelola Akun Santri (Atur Ulang Kata Sandi & Hapus Akun) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnResetPasswordDetail"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:text="Atur Ulang Kata Sandi"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHapusAkunDetail"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="Hapus Akun"
+            android:textColor="?attr/colorError"
+            android:textSize="12sp" />
+    </LinearLayout>
+
     <!-- Filter Status Verifikasi Setoran -->
     <HorizontalScrollView
         android:layout_width="match_parent"

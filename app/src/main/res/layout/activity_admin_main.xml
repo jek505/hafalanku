@@ -47,6 +47,16 @@
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTambahSantri"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tambah"
+                android:textColor="@android:color/white"
+                app:icon="@drawable/ic_tambah"
+                app:iconTint="@android:color/white" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogoutAdmin"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"

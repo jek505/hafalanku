@@ -32,4 +32,13 @@ class DataSurahTest {
         assertEquals(78, DataSurah.dariTeks("annaba")?.nomor)
         assertNull(DataSurah.dariTeks("Surah Tidak Ada"))
     }
+
+    @Test
+    fun juzSesuaiSurahDanAyat() {
+        assertEquals(listOf(1), DataSurah.daftarJuzUntukSurah(1))
+        assertEquals(listOf(1, 2, 3), DataSurah.daftarJuzUntukSurah(2))
+        assertEquals(listOf(1), DataSurah.daftarJuzUntukSurah(2, 1, 20))
+        assertEquals(listOf(2), DataSurah.daftarJuzUntukSurah(2, 142, 200))
+        assertEquals(listOf(30), DataSurah.daftarJuzUntukSurah(78))
+    }
 }

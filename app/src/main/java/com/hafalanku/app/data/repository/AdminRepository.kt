@@ -1,7 +1,11 @@
 package com.hafalanku.app.data.repository
 
+import android.content.Context
+import com.google.firebase.FirebaseApp
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.hafalanku.app.data.model.Setoran
 import com.hafalanku.app.data.model.StatusKelancaran
@@ -121,10 +125,62 @@ class AdminRepository {
         }
     }
 
-    /** Menghapus dokumen akun spam di Firestore */
+    /** Membuat akun santri baru oleh Admin tanpa mengeluarkan sesi Admin */
+    suspend fun tambahAkunSantri(
+        context: Context,
+        nama: String,
+        email: String,
+        password: String
+    ): Result<Unit> {
+        val appSekunder = FirebaseApp.getApps(context).firstOrNull { it.name == "AdminCreateUser" }
+            ?: FirebaseApp.initializeApp(context, FirebaseApp.getInstance().options, "AdminCreateUser")
+        val authSekunder = FirebaseAuth.getInstance(appSekunder)
+        val firestoreSekunder = FirebaseFirestore.getInstance(appSekunder)
+
+        return try {
+            val result = authSekunder.createUserWithEmailAndPassword(email.trim(), password).await()
+            val user = result.user ?: return Result.failure(IllegalStateException("Gagal membuat akun santri."))
+
+            val profile = UserProfileChangeRequest.Builder()
+                .setDisplayName(nama.trim())
+                .build()
+            user.updateProfile(profile).await()
+
+            val data = hashMapOf(
+                "uid" to user.uid,
+                "nama" to nama.trim(),
+                "email" to email.trim(),
+                "role" to User.ROLE_SANTRI,
+                "statusAkun" to User.STATUS_MENUNGGU,
+                "createdAt" to FieldValue.serverTimestamp()
+            )
+            // Buat dokumen sebagai user baru (sesuai aturan Firestore), lalu setujui sebagai Admin
+            firestoreSekunder.collection("users").document(user.uid).set(data).await()
+            authSekunder.signOut()
+
+            firestore.collection("users").document(user.uid)
+                .update("statusAkun", User.STATUS_DISETUJUI)
+                .await()
+
+            Result.success(Unit)
+        } catch (e: Exception) {
+            authSekunder.signOut()
+            Result.failure(e)
+        }
+    }
+
+    /** Menghapus akun santri beserta seluruh data setorannya di Firestore */
     suspend fun hapusAkunSpam(uid: String): Result<Unit> {
         return try {
-            firestore.collection("users").document(uid).delete().await()
+            val setoranSnap = firestore.collection("setoran")
+                .whereEqualTo("userId", uid)
+                .get()
+                .await()
+
+            val batch = firestore.batch()
+            setoranSnap.documents.forEach { doc -> batch.delete(doc.reference) }
+            batch.delete(firestore.collection("users").document(uid))
+            batch.commit().await()
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

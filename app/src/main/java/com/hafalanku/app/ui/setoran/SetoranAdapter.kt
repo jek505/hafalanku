@@ -1,6 +1,7 @@
 package com.hafalanku.app.ui.setoran
 
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -47,15 +48,22 @@ class SetoranAdapter(
             binding.tvInfo.text = context.getString(
                 R.string.format_juz_tanggal, setoran.juz, TanggalUtil.format(setoran.tanggalSetoran)
             )
-            binding.tvMurajaah.text = context.getString(
-                R.string.format_murajaah, TanggalUtil.format(setoran.jadwalMurajaah)
-            )
+            if (setoran.isMenungguVerifikasi) {
+                binding.tvMurajaah.text = "Menunggu persetujuan Admin"
+                binding.tvStatus.text = "Menunggu"
+                binding.tvStatus.setTextColor(Color.parseColor("#856404"))
+                binding.tvStatus.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#FFF3CD"))
+            } else {
+                binding.tvMurajaah.text = context.getString(
+                    R.string.format_murajaah, TanggalUtil.format(setoran.jadwalMurajaah)
+                )
 
-            // Label status dengan warna berbeda per tingkat kelancaran
-            binding.tvStatus.setText(status.label)
-            binding.tvStatus.setTextColor(ContextCompat.getColor(context, status.warna))
-            binding.tvStatus.backgroundTintList =
-                ColorStateList.valueOf(ContextCompat.getColor(context, status.warnaLatar))
+                // Label status dengan warna berbeda per tingkat kelancaran
+                binding.tvStatus.setText(status.label)
+                binding.tvStatus.setTextColor(ContextCompat.getColor(context, status.warna))
+                binding.tvStatus.backgroundTintList =
+                    ColorStateList.valueOf(ContextCompat.getColor(context, status.warnaLatar))
+            }
 
             binding.root.setOnClickListener { onKlik(setoran) }
             binding.root.setOnLongClickListener {

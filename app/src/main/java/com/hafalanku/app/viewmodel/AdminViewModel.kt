@@ -1,5 +1,6 @@
 package com.hafalanku.app.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -54,11 +55,22 @@ class AdminViewModel : ViewModel() {
         }
     }
 
+    fun tambahAkunSantri(context: Context, nama: String, email: String, password: String) {
+        viewModelScope.launch {
+            val hasil = repository.tambahAkunSantri(context.applicationContext, nama, email, password)
+            _pesanAksi.value = if (hasil.isSuccess) {
+                "Akun santri $nama berhasil dibuat dan langsung aktif."
+            } else {
+                "Gagal membuat akun santri: ${hasil.exceptionOrNull()?.localizedMessage}"
+            }
+        }
+    }
+
     fun hapusAkunSpam(santri: User) {
         viewModelScope.launch {
             val hasil = repository.hapusAkunSpam(santri.uid)
             _pesanAksi.value = if (hasil.isSuccess) {
-                "Data akun spam ${santri.nama} berhasil dihapus."
+                "Akun santri ${santri.nama} beserta setorannya berhasil dihapus."
             } else {
                 "Gagal menghapus akun: ${hasil.exceptionOrNull()?.localizedMessage}"
             }

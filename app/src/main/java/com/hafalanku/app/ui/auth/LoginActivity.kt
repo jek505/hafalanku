@@ -6,9 +6,9 @@ import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
-import com.hafalanku.app.data.model.User
 import com.hafalanku.app.data.repository.AdminRepository
 import com.hafalanku.app.databinding.ActivityLoginBinding
 import com.hafalanku.app.ui.admin.AdminMainActivity
@@ -29,9 +29,7 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnLogin.setOnClickListener { attemptLogin() }
-        binding.tvToRegister.setOnClickListener {
-            startActivity(Intent(this, RegisterActivity::class.java))
-        }
+        binding.tvToRegister.visibility = View.GONE
 
         observeLogin()
     }
@@ -77,15 +75,47 @@ class LoginActivity : AppCompatActivity() {
     private fun goToMain() {
         lifecycleScope.launch {
             val uid = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
-            val role = AdminRepository().ambilRolePengguna(uid)
-            val tujuan = if (role == User.ROLE_ADMIN) {
-                Intent(this@LoginActivity, AdminMainActivity::class.java)
-            } else {
-                Intent(this@LoginActivity, MainActivity::class.java)
+            val profil = AdminRepository().ambilProfilPengguna(uid)
+            when {
+                profil == null -> {
+                    FirebaseAuth.getInstance().signOut()
+                    MaterialAlertDialogBuilder(this@LoginActivity)
+                        .setTitle("Akun Tidak Ditemukan")
+                        .setMessage("Akun Anda tidak terdaftar atau telah dihapus oleh Admin/Pembimbing.")
+                        .setPositiveButton("Mengerti", null)
+                        .show()
+                }
+                profil.isAdmin -> {
+                    val intent = Intent(this@LoginActivity, AdminMainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                    startActivity(intent)
+                    finish()
+                }
+                profil.isDisetujui -> {
+                    val intent = Intent(this@LoginActivity, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                    startActivity(intent)
+                    finish()
+                }
+                profil.isDitolak -> {
+                    FirebaseAuth.getInstance().signOut()
+                    MaterialAlertDialogBuilder(this@LoginActivity)
+                        .setTitle("Akun Ditolak")
+                        .setMessage("Akun Anda telah ditolak oleh Admin/Pembimbing.")
+                        .setPositiveButton("Mengerti", null)
+                        .show()
+                }
+                else -> {
+                    FirebaseAuth.getInstance().signOut()
+                    MaterialAlertDialogBuilder(this@LoginActivity)
+                        .setTitle("Akun Menunggu Persetujuan")
+                        .setMessage("Akun Anda sedang menunggu persetujuan dari Admin/Pembimbing. Silakan hubungi admin atau coba lagi nanti.")
+                        .setPositiveButton("Mengerti", null)
+                        .show()
+                }
             }
-            tujuan.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(tujuan)
-            finish()
         }
     }
 }

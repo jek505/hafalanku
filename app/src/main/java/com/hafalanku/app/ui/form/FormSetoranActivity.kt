@@ -55,8 +55,14 @@ class FormSetoranActivity : AppCompatActivity() {
         aturStatus()
 
         // Hapus pesan error saat pengguna mulai memperbaiki isian
-        binding.etAyatAwal.doAfterTextChanged { binding.tilAyatAwal.error = null }
-        binding.etAyatAkhir.doAfterTextChanged { binding.tilAyatAkhir.error = null }
+        binding.etAyatAwal.doAfterTextChanged {
+            binding.tilAyatAwal.error = null
+            perbaruiInfoJuz()
+        }
+        binding.etAyatAkhir.doAfterTextChanged {
+            binding.tilAyatAkhir.error = null
+            perbaruiInfoJuz()
+        }
 
         binding.btnSimpan.setOnClickListener { validasiDanSimpan() }
 
@@ -148,10 +154,29 @@ class FormSetoranActivity : AppCompatActivity() {
         StatusKelancaran.ULANG -> R.id.chipFormUlang
     }
 
-    /** Menampilkan jumlah ayat surah terpilih sebagai teks bantuan */
+    /** Menampilkan jumlah ayat surah terpilih dan menyesuaikan info juz */
     private fun perbaruiInfoSurah() {
         val surah = DataSurah.dariTeks(binding.actvSurah.text.toString())
         binding.tilSurah.helperText = surah?.let { getString(R.string.info_jumlah_ayat, it.jumlahAyat) }
+        perbaruiInfoJuz()
+    }
+
+    /** Menampilkan petunjuk Juz yang sesuai dengan surah & ayat terpilih */
+    private fun perbaruiInfoJuz() {
+        val surah = DataSurah.dariTeks(binding.actvSurah.text.toString())
+        if (surah == null) {
+            binding.tilJuz.helperText = null
+            return
+        }
+        val ayatAwal = binding.etAyatAwal.text.toString().toIntOrNull()
+        val ayatAkhir = binding.etAyatAkhir.text.toString().toIntOrNull()
+        val juzValid = DataSurah.daftarJuzUntukSurah(surah.nomor, ayatAwal, ayatAkhir)
+        binding.tilJuz.helperText = if (juzValid.size == 1) {
+            "Juz yang sesuai: Juz ${juzValid.first()}"
+        } else {
+            "Juz yang sesuai: Juz ${juzValid.first()}–${juzValid.last()}"
+        }
+        binding.tilJuz.error = null
     }
 
     /** Pratinjau kapan murajaah berikutnya, berubah mengikuti tanggal dan status */
@@ -212,9 +237,24 @@ class FormSetoranActivity : AppCompatActivity() {
             } else null
         if (binding.tilAyatAwal.error != null || binding.tilAyatAkhir.error != null) valid = false
 
-        // 3. Juz
+        // 3. Juz (wajib dipilih dan harus sesuai dengan surah & ayat)
         val juz = binding.actvJuz.text.toString().filter { it.isDigit() }.toIntOrNull()
-        binding.tilJuz.error = if (juz == null || juz !in 1..30) getString(R.string.error_juz_kosong) else null
+        val juzValid = if (surah != null) {
+            DataSurah.daftarJuzUntukSurah(surah.nomor, ayatAwal, ayatAkhir)
+        } else {
+            (1..30).toList()
+        }
+        binding.tilJuz.error = when {
+            juz == null || juz !in 1..30 -> getString(R.string.error_juz_kosong)
+            surah != null && juz !in juzValid -> {
+                if (juzValid.size == 1) {
+                    "Surah ${surah.nama} berada di Juz ${juzValid.first()}"
+                } else {
+                    "Surah ${surah.nama} berada di Juz ${juzValid.first()}–${juzValid.last()}"
+                }
+            }
+            else -> null
+        }
         if (binding.tilJuz.error != null) valid = false
 
         // 4. Status

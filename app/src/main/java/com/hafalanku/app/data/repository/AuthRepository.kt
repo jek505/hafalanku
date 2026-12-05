@@ -52,17 +52,17 @@ class AuthRepository(
             user.updateProfile(profile).await()
 
             // 3. Simpan data profil ke Firestore (koleksi "users").
-            //    Dibuat tidak menggagalkan registrasi karena akun sudah terbuat.
-            runCatching {
-                val data = hashMapOf(
-                    "uid" to user.uid,
-                    "nama" to nama,
-                    "email" to email,
-                    "role" to com.hafalanku.app.data.model.User.ROLE_SANTRI,
-                    "createdAt" to FieldValue.serverTimestamp()
-                )
-                db.collection(COLLECTION_USERS).document(user.uid).set(data).await()
-            }
+            val data = hashMapOf(
+                "uid" to user.uid,
+                "nama" to nama,
+                "email" to email,
+                "role" to com.hafalanku.app.data.model.User.ROLE_SANTRI,
+                "statusAkun" to com.hafalanku.app.data.model.User.STATUS_MENUNGGU,
+                "createdAt" to FieldValue.serverTimestamp()
+            )
+            db.collection(COLLECTION_USERS).document(user.uid).set(data).await()
+
+            auth.signOut()
 
             Resource.Success(user)
         } catch (e: Exception) {

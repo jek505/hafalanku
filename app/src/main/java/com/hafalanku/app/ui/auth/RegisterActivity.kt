@@ -3,22 +3,14 @@ package com.hafalanku.app.ui.auth
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
-import com.google.firebase.auth.FirebaseAuth
-import com.hafalanku.app.R
-import com.hafalanku.app.data.model.User
-import com.hafalanku.app.data.repository.AdminRepository
 import com.hafalanku.app.databinding.ActivityRegisterBinding
-import com.hafalanku.app.ui.admin.AdminMainActivity
-import com.hafalanku.app.ui.main.MainActivity
 import com.hafalanku.app.utils.Resource
 import com.hafalanku.app.utils.Validator
 import com.hafalanku.app.viewmodel.AuthViewModel
-import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -27,13 +19,9 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityRegisterBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        binding.btnRegister.setOnClickListener { attemptRegister() }
-        binding.tvToLogin.setOnClickListener { finish() } // kembali ke login
-
-        observeRegister()
+        // Pendaftaran mandiri ditutup agar akun hanya dibuat oleh Admin/Pembimbing
+        finish()
+        return
     }
 
     private fun attemptRegister() {
@@ -65,8 +53,7 @@ class RegisterActivity : AppCompatActivity() {
                 is Resource.Loading -> setLoading(true)
                 is Resource.Success -> {
                     setLoading(false)
-                    Toast.makeText(this, R.string.register_berhasil, Toast.LENGTH_SHORT).show()
-                    goToMain()
+                    tampilkanDialogSukses()
                 }
                 is Resource.Error -> {
                     setLoading(false)
@@ -82,18 +69,18 @@ class RegisterActivity : AppCompatActivity() {
         binding.tvToLogin.isEnabled = !isLoading
     }
 
-    private fun goToMain() {
-        lifecycleScope.launch {
-            val uid = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
-            val role = AdminRepository().ambilRolePengguna(uid)
-            val tujuan = if (role == User.ROLE_ADMIN) {
-                Intent(this@RegisterActivity, AdminMainActivity::class.java)
-            } else {
-                Intent(this@RegisterActivity, MainActivity::class.java)
+    private fun tampilkanDialogSukses() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Pendaftaran Berhasil")
+            .setMessage("Akun Anda telah terdaftar dan sedang menunggu persetujuan Admin/Pembimbing. Silakan masuk kembali setelah akun disetujui.")
+            .setCancelable(false)
+            .setPositiveButton("Ke Halaman Masuk") { _, _ ->
+                val intent = Intent(this, LoginActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                }
+                startActivity(intent)
+                finish()
             }
-            tujuan.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(tujuan)
-            finish()
-        }
+            .show()
     }
 }

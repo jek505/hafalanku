@@ -103,7 +103,10 @@ class SetoranRepository(
         return try {
             val snapshot = koleksi.whereEqualTo(Setoran.FIELD_USER_ID, uid).get().await()
             val daftar = snapshot.toObjects(Setoran::class.java)
-                .filter { setoran -> setoran.jadwalMurajaah?.toDate()?.let { !it.after(batas) } == true }
+                .filter { setoran ->
+                    setoran.isTerverifikasi &&
+                        setoran.jadwalMurajaah?.toDate()?.let { !it.after(batas) } == true
+                }
                 .sortedBy { it.jadwalMurajaah }
             Resource.Success(daftar)
         } catch (e: Exception) {

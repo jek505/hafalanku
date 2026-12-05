@@ -44,7 +44,8 @@ class SetoranViewModel : ViewModel() {
                 is Resource.Loading -> SetoranUiState.Loading
                 is Resource.Error -> SetoranUiState.Error(hasil.messageRes)
                 is Resource.Success -> {
-                    val semua = hasil.data
+                    // Hafalan yang ditolak Admin tidak ditampilkan lagi di daftar santri
+                    val semua = hasil.data.filter { !it.isDitolakAdmin }
                     val tersaring = SetoranFilter.terapkan(semua, kunci, status)
                     when {
                         semua.isEmpty() -> SetoranUiState.Kosong

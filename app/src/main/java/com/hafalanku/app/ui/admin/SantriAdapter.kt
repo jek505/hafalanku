@@ -15,7 +15,8 @@ class SantriAdapter(
     private val onKlikSantri: (User) -> Unit,
     private val onSetujuiAkun: (User) -> Unit,
     private val onTolakAkun: (User) -> Unit,
-    private val onResetPassword: (User) -> Unit
+    private val onResetPassword: (User) -> Unit,
+    private val onHapusAkun: (User) -> Unit
 ) : ListAdapter<User, SantriAdapter.ViewHolder>(DIFF) {
 
     private var setoranMenungguMap: Map<String, Int> = emptyMap()
@@ -56,7 +57,8 @@ class SantriAdapter(
                     binding.tvBadgeStatusAkun.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D1E7DD"))
                     binding.tvBadgeStatusAkun.setTextColor(Color.parseColor("#0F5132"))
                     binding.layoutAksiPersetujuanAkun.visibility = View.GONE
-                    binding.layoutAksiSantriAktif.visibility = View.VISIBLE
+                    // Tombol kelola akun dipindahkan ke halaman detail akun santri
+                    binding.layoutAksiSantriAktif.visibility = View.GONE
                 }
             }
 
@@ -73,6 +75,7 @@ class SantriAdapter(
             binding.btnSetujuiAkun.setOnClickListener { onSetujuiAkun(santri) }
             binding.btnTolakAkun.setOnClickListener { onTolakAkun(santri) }
             binding.btnResetPassword.setOnClickListener { onResetPassword(santri) }
+            binding.btnHapusSantri.setOnClickListener { onHapusAkun(santri) }
         }
     }
 

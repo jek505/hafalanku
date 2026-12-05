@@ -8,7 +8,7 @@ data class User(
     val nama: String = "",
     val email: String = "",
     val role: String = ROLE_SANTRI,
-    val statusAkun: String = STATUS_DISETUJUI,
+    val statusAkun: String = STATUS_MENUNGGU,
     val createdAt: Timestamp? = null
 ) {
     @get:Exclude
@@ -17,7 +17,7 @@ data class User(
 
     @get:Exclude
     val isDisetujui: Boolean
-        get() = isAdmin || statusAkun.equals(STATUS_DISETUJUI, ignoreCase = true) || statusAkun.isBlank()
+        get() = isAdmin || statusAkun.equals(STATUS_DISETUJUI, ignoreCase = true)
 
     @get:Exclude
     val isMenunggu: Boolean

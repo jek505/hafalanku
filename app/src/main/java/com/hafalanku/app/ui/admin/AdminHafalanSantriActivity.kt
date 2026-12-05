@@ -11,6 +11,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hafalanku.app.R
 import com.hafalanku.app.data.model.Setoran
 import com.hafalanku.app.data.model.StatusKelancaran
+import com.hafalanku.app.data.model.User
 import com.hafalanku.app.data.repository.AdminState
 import com.hafalanku.app.databinding.ActivityAdminHafalanSantriBinding
 import com.hafalanku.app.viewmodel.AdminViewModel
@@ -37,6 +38,28 @@ class AdminHafalanSantriActivity : AppCompatActivity() {
         binding.toolbarDetailSantri.title = namaSantri.ifBlank { "Hafalan Santri" }
         binding.toolbarDetailSantri.setNavigationOnClickListener { finish() }
         binding.tvEmailDetailSantri.text = emailSantri
+
+        val dataSantri = User(uid = userId, nama = namaSantri, email = emailSantri)
+        binding.btnResetPasswordDetail.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Atur Ulang Kata Sandi Santri")
+                .setMessage("Kirim tautan pengaturan ulang kata sandi ke email:\n$emailSantri?")
+                .setNegativeButton("Batal", null)
+                .setPositiveButton("Kirim Tautan") { _, _ ->
+                    adminViewModel.kirimResetPassword(dataSantri)
+                }
+                .show()
+        }
+        binding.btnHapusAkunDetail.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Hapus Akun Santri?")
+                .setMessage("Akun $namaSantri ($emailSantri) dan seluruh data setorannya akan dihapus permanen. Lanjutkan?")
+                .setNegativeButton("Batal", null)
+                .setPositiveButton("Hapus") { _, _ ->
+                    adminViewModel.hapusAkunSpam(dataSantri)
+                }
+                .show()
+        }
 
         adapter = AdminSetoranAdapter(
             onSetujui = { setoran -> tampilkanDialogSetujuiSetoran(setoran) },
@@ -86,6 +109,11 @@ class AdminHafalanSantriActivity : AppCompatActivity() {
             if (!pesan.isNullOrBlank()) {
                 Toast.makeText(this, pesan, Toast.LENGTH_LONG).show()
                 adminViewModel.bersihkanPesanAksi()
+                if (pesan.contains("berhasil dihapus", ignoreCase = true) &&
+                    pesan.contains("Akun santri", ignoreCase = true)
+                ) {
+                    finish()
+                }
             }
         }
     }

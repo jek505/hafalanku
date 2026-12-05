@@ -2,7 +2,10 @@ package com.hafalanku.app.ui.admin
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
+import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +18,7 @@ import com.hafalanku.app.data.model.User
 import com.hafalanku.app.data.repository.AdminState
 import com.hafalanku.app.databinding.ActivityAdminMainBinding
 import com.hafalanku.app.ui.auth.LoginActivity
+import com.hafalanku.app.utils.Validator
 import com.hafalanku.app.viewmodel.AdminViewModel
 
 class AdminMainActivity : AppCompatActivity() {
@@ -32,6 +36,7 @@ class AdminMainActivity : AppCompatActivity() {
         binding = ActivityAdminMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.btnTambahSantri.setOnClickListener { tampilkanDialogTambahSantri() }
         binding.btnLogoutAdmin.setOnClickListener { konfirmasiLogout() }
 
         adapter = SantriAdapter(
@@ -75,6 +80,16 @@ class AdminMainActivity : AppCompatActivity() {
                     .setNegativeButton("Batal", null)
                     .setPositiveButton("Kirim Tautan") { _, _ ->
                         adminViewModel.kirimResetPassword(santri)
+                    }
+                    .show()
+            },
+            onHapusAkun = { santri ->
+                MaterialAlertDialogBuilder(this)
+                    .setTitle("Hapus Akun Santri?")
+                    .setMessage("Akun ${santri.nama} (${santri.email}) dan seluruh data setorannya akan dihapus permanen. Lanjutkan?")
+                    .setNegativeButton("Batal", null)
+                    .setPositiveButton("Hapus") { _, _ ->
+                        adminViewModel.hapusAkunSpam(santri)
                     }
                     .show()
             }
@@ -152,6 +167,46 @@ class AdminMainActivity : AppCompatActivity() {
         } else {
             "Tidak ada santri yang cocok dengan penyaring."
         }
+    }
+
+    private fun tampilkanDialogTambahSantri() {
+        val wadah = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val pad = (20 * resources.displayMetrics.density).toInt()
+            setPadding(pad, pad / 2, pad, 0)
+        }
+        val etNama = EditText(this).apply {
+            hint = "Nama lengkap santri"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
+        }
+        val etEmail = EditText(this).apply {
+            hint = "Email santri"
+            inputType = InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        }
+        val etPassword = EditText(this).apply {
+            hint = "Password (minimal 6 karakter)"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        wadah.addView(etNama)
+        wadah.addView(etEmail)
+        wadah.addView(etPassword)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Tambah Akun Santri")
+            .setView(wadah)
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Buat Akun") { _, _ ->
+                val nama = etNama.text.toString().trim()
+                val email = etEmail.text.toString().trim()
+                val password = etPassword.text.toString()
+                val errorRes = Validator.nama(nama) ?: Validator.email(email) ?: Validator.password(password)
+                if (errorRes != null) {
+                    Toast.makeText(this, getString(errorRes), Toast.LENGTH_LONG).show()
+                } else {
+                    adminViewModel.tambahAkunSantri(this, nama, email, password)
+                }
+            }
+            .show()
     }
 
     private fun konfirmasiLogout() {
